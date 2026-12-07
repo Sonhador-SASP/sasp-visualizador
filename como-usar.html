@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como Usar - SASP</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --card: #131c2e;
+  --line: #26344d;
+  --txt: #dbe4f0;
+  --mut: #8a99b0;
+  --pri: #2dd4bf;
+  --gold: #f5c542;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: 40px;
+}
+header {
+  text-align: center;
+  padding: 40px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #0e1626;
+}
+h1 { margin: 0; color: var(--pri); }
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+h2 { color: var(--pri); border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-top: 0; }
+h3 { color: var(--gold); }
+p, li { margin-bottom: 12px; }
+ul, ol { padding-left: 24px; }
+code {
+  background: #0b1220;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: var(--pri);
+}
+.warning {
+  background: rgba(245, 197, 66, 0.1);
+  border-left: 4px solid var(--gold);
+  padding: 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.info {
+  background: rgba(45, 212, 191, 0.1);
+  border-left: 4px solid var(--pri);
+  padding: 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.btn-back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--txt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn-back:hover { border-color: var(--pri); color: var(--pri); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Guia Rápido: Como usar o SASP</h1>
+</header>
+
+<main>
+  <div class="card">
+    <div class="warning">
+      <strong>⚠️ Aviso Importante:</strong> 
+      O SASP <strong>não é um aplicativo</strong> para instalar na loja do celular. Ele é um <strong>sistema local</strong>, composto por páginas HTML que rodam diretamente no seu navegador (Chrome, Safari, Edge, etc.), seja no celular ou no PC.
+      <br><br>
+      Este sistema foi desenhado originalmente para o meu uso pessoal. Antes de começar, recomendo fortemente que você baixe o <strong>Backup de Exemplo</strong> (na página inicial) e importe no sistema. Assim, você poderá estudar as funcionalidades e entender como ele funciona. 
+      <br><br>
+      Sinta-se à vontade para adaptar tanto o CORE quanto o Visualizador para as suas necessidades.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. O Primeiro Passo (O Visualizador)</h2>
+    <ol>
+      <li>Baixe o arquivo <code>visualizador.html</code>.</li>
+      <li>Dê dois cliques no arquivo (no PC) ou abra com o seu navegador (no celular).</li>
+      <li>Pronto! O sistema vai abrir na sua tela.</li>
+    </ol>
+    <p><em>Dica: Você pode adicionar o arquivo aos favoritos do seu navegador para abrir mais rápido no futuro.</em></p>
+  </div>
+
+  <div class="card">
+    <h2>2. A Regra de Ouro: Seus Dados são só seus</h2>
+    <p>Como o SASP roda no seu navegador, ele não envia nada para a internet. Mas isso tem um preço: <strong>se você limpar o histórico do navegador, os dados apagam.</strong></p>
+    <p><strong>Como o IndexedDB funciona?</strong> É um banco de dados embutido em todos os navegadores modernos. O SASP usa essa tecnologia para salvar seus sonhos na "gaveta" do seu próprio aparelho. Nenhum dado sobe para a nuvem.</p>
+    <ul>
+      <li>Sempre que registrar um sonho, vá na aba <strong>Dados</strong> e clique em <strong>Exportar pessoal (tudo)</strong>.</li>
+      <li>Guarde o arquivo <code>.json</code> gerado em um lugar seguro (Google Drive, e-mail, etc.).</li>
+      <li>Se trocar de aparelho ou limpar o navegador, basta importar esse <code>.json</code> na aba Dados.</li>
+    </ul>
+    <p><strong>Quer ter certeza de que o SASP é seguro?</strong> O código é aberto. Você pode enviar o arquivo <code>visualizador.html</code> para uma IA (ChatGPT, Claude, etc.) e perguntar: <em>"Você pode analisar este código e me dizer se há algo que envie meus dados para a internet?"</em>.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Como registrar um sonho novo</h2>
+    <p>O SASP oferece duas formas de registrar os seus sonhos:</p>
+
+    <h3>Opção A: Inserção Manual (Direto no App)</h3>
+    <p>Se você quiser digitar o sonho na hora, sem depender de IA:</p>
+    <ol>
+      <li>Abra o Visualizador e clique no botão verde <strong>"+ Novo Sonho"</strong>.</li>
+      <li>Preencha os campos (título, narrativa, personagens, vividez, etc.). O próprio formulário tem dicas de como preencher cada campo.</li>
+      <li>Clique em <strong>"Salvar sonho"</strong>. Pronto, ele já entra no seu banco de dados!</li>
+    </ol>
+
+    <h3>Opção B: Usando o CORE e uma IA (Para relatos longos)</h3>
+    <p>Este método é mais rápido para sonhos com muitos detalhes, pois a IA extrai as informações por você.</p>
+    <ol>
+      <li>Abra a conversa com a sua IA de preferência (ChatGPT, Claude, Gemini, DeepSeek, etc.).</li>
+      <li><strong>Anexe o arquivo <code>SASP-CORE-comunitario.md</code></strong> (que você baixou) diretamente na conversa. (Se a IA não aceitar arquivos, você pode copiar e colar o texto).</li>
+      <li>A IA vai ler o arquivo e deve começar a resposta exibindo o código de verificação <strong>SASP-FIM-7N3Q</strong> (ou o código que estiver no final do seu arquivo). Isso prova que ela leu o CORE inteiro.</li>
+      <li>Em seguida, envie o áudio transcrito ou o texto do seu sonho.</li>
+      <li>A IA vai te fazer algumas perguntas e, no final, gerar um bloco de texto em formato JSON.</li>
+      <li>Copie esse JSON, abra o Visualizador (aba <strong>Dados > Importar sonhos</strong>) e selecione o arquivo.</li>
+    </ol>
+    <div class="info" style="margin-top:15px; font-size:0.85em;">
+      <strong>Nota sobre as IAs:</strong> Cada Inteligência Artificial pode interpretar o CORE de maneiras ligeiramente diferentes. Ela pode pular alguma pergunta ou tentar preencher informações que você não forneceu. Você tem total liberdade e o dever de corrigi-la durante a conversa, garantindo que o JSON final reflita exatamente o que você sonhou.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Como personalizar o CORE</h2>
+    <p>Você pode editar o arquivo do CORE para colocar o seu nome, adicionar tags específicas ou mudar os tipos de sono para a sua rotina.</p>
+    <ul>
+      <li><strong>Manualmente:</strong> Abra o arquivo <code>.md</code> e use "Localizar e Substituir" (Ctrl+F).</li>
+      <li><strong>Usando uma IA:</strong> Anexe o arquivo do CORE na conversa e peça à IA: <em>"Por favor, troque a palavra 'Sonhador' pelo meu nome e adicione a tag [nome_da_tag] na lista"</em>. A IA fará o trabalho em segundos.</li>
+      <li><strong>Tipos de Sono:</strong> O sistema vem com opções padrão (bico noturno, plantão, etc.). Se a sua rotina for diferente, sinta-se à vontade para adaptar os nomes no CORE e no Visualizador.</li>
+      <li><strong>Adaptação à sua IA:</strong> Se você notar que a sua IA preferida está cometendo erros constantes ou ignorando alguma regra, sinta-se à vontade para adaptar o texto do CORE. O CORE é um "manual de instruções" e pode ser editado para se adequar à forma como a sua IA funciona.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>5. Sugestão de Rotina Diária</h2>
+    <ol>
+      <li><strong>Ao acordar:</strong> grave um áudio rápido no celular.</li>
+      <li><strong>Transcrição offline:</strong> use um app de ditado do próprio celular (sem internet).</li>
+      <li><strong>Registro:</strong> use o botão "+ Novo Sonho" no Visualizador ou a IA com o CORE.</li>
+      <li><strong>Isolamento de Navegador:</strong> use um navegador específico só para o SASP (ex: Opera) e outro para o dia a dia. Isso protege seus dados contra limpezas de cache.</li>
+      <li><strong>Backup:</strong> exporte o backup uma vez por semana.</li>
+    </ol>
+    <div class="info" style="margin-top:10px; font-size:0.85em;">
+      <strong>Explorando o Backup de Exemplo:</strong> O backup contém 10 sonhos e 2 eventos reais (já anonimizados) para você ver o sistema funcionando. Ele também serve como modelo de anonimização. <strong>Atenção:</strong> depois de explorar, se quiser usar o SASP para os seus próprios sonhos, apague os dados de exemplo e comece do zero.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>6. O Mapa de Bolhas (Aba Análise)</h2>
+    <p>Na aba <strong>Análise</strong>, o grafo de conexões <strong>não é uma imagem estática</strong>! Você pode <strong>arrastar as bolhas</strong> com o dedo (no celular) ou com o mouse (no PC) para organizar o mapa do jeito que preferir.</p>
+    <ul>
+      <li><strong>Toque em uma bolha:</strong> Para ver os sonhos relacionados a ela.</li>
+      <li><strong>Arraste:</strong> Para mover a bolha e desembaraçar as linhas.</li>
+      <li><strong>Reorganizar:</strong> Se bagunçar, clique no botão "Reorganizar" para voltar ao padrão automático.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>7. E se eu não lembrar de nada?</h2>
+    <p>Na aba <strong>Sonhos > Calendário</strong>, clique no dia e adicione uma <strong>Nota do Dia</strong>. Use o menu "Estado" para marcar <em>Sem sonho lembrado</em>, <em>Não registrei</em> ou <em>Outro</em>. Isso ajuda a mapear seus buracos de memória e a manter a integridade do banco.</p>
+  </div>
+
+  <div class="card">
+    <h2>8. Dando vida aos sonhos: O CORE de Arte</h2>
+    <p>O SASP tem um módulo extra chamado <strong>CORE de Arte</strong>. Ele serve para transformar o seu sonho em uma imagem visual, no estilo de uma pintura a óleo.</p>
+    <ol>
+      <li>Baixe o arquivo <code>SASP-CORE-ARTE-1-0.md</code> na página inicial.</li>
+      <li>Abra uma IA (ChatGPT, Claude, Gemini) e anexe o arquivo do CORE de Arte.</li>
+      <li>Envie o JSON do sonho que você quer transformar em imagem.</li>
+      <li>A IA vai te fazer uma pergunta (o que você quer como foco principal) e, em seguida, vai gerar um <strong>prompt em inglês</strong>.</li>
+      <li>Copie esse prompt e cole em um gerador de imagens (Gemini, DALL-E, Midjourney ou o próprio Chrome).</li>
+      <li>O gerador vai criar a pintura do seu sonho!</li>
+    </ol>
+    <p><em>(Nota: O CORE de Arte não desenha gore ou cenas violentas. Ele foca na atmosfera e nos elementos simbólicos, conforme as diretrizes de segurança das IAs.)</em></p>
+  </div>
+
+  <div class="card">
+    <h2>9. Sobre o Perfil Basal</h2>
+    <p>O arquivo <code>perfil-basal-modelo.md</code> é opcional. Ele serve para você entender a sua rotina de sono, hábitos e relação com os sonhos. Preencha apenas o que fizer sentido para você.</p>
+  </div>
+
+  <div class="card">
+    <h2>10. Compartilhamento para Pesquisa (Opcional)</h2>
+    <p>O objetivo principal do SASP é ser um banco de dados pessoal. A disponibilização dos seus dados para pesquisadores é totalmente opcional.</p>
+    <p>Se você decidir compartilhar, <strong>anonimize todos os sonhos</strong> e remova referências a terceiros (familiares, amigos) ou a você mesmo (profissão, locais). A privacidade é um direito seu.</p>
+    <p><em>Nota: Versões futuras incluirão uma ferramenta específica para ajudar na anonimização.</em></p>
+  </div>
+
+  <div class="card">
+    <h2>11. Recursos Avançados (Para se aprofundar depois)</h2>
+    <ul>
+      <li><strong>Lucidez e Pré-lucidez:</strong> O SASP permite registrar não só os sonhos lúcidos, mas também os "quase lúcidos" (pré-lucidez). Se você tiver um sonho lúcido, preencha a aba "Lucidez" no formulário do sonho.</li>
+      <li><strong>Eventos de Transição:</strong> Se você tiver uma paralisia do sono ou um falso despertar, você pode registrá-lo como um "Evento" na aba Registro. Esses eventos podem ser vinculados a um sonho (se você sonhou depois da paralisia) ou ficar soltos.</li>
+      <li><strong>Manual Detalhado:</strong> Em versões futuras, disponibilizaremos um guia explicando campo por campo do JSON para quem quiser se aprofundar.</li>
+    </ul>
+  </div>
+
+  <a href="./index.html" class="btn-back">← Voltar para a Página Inicial</a>
+</main>
+
+</body>
+</html>

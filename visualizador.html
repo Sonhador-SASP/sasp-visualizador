@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Diário de Sonhos</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#131c2e;--line:#26344d;--txt:#dbe4f0;--mut:#8a99b0;--pri:#2dd4bf;--gold:#f5c542;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:78px}
+header{max-width:760px;margin:0 auto;padding:14px 16px 2px}
+h1{font-size:1.2rem;margin:0;color:var(--pri)}
+h2{font-size:1.1rem;margin:6px 0}
+h3{font-size:.8rem;margin:0 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+header small,.m{color:var(--mut);font-size:.85rem}
+main{max-width:760px;margin:0 auto;padding:6px 16px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0e1626;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;padding:15px 0;background:none;border:0;color:var(--mut);font:inherit;font-weight:600}
+nav button.on{color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.item{display:flex;gap:10px;cursor:pointer}
+.item img,.ph{width:64px;height:64px;border-radius:8px;flex:none;object-fit:cover;background:#0b1220}
+.t{font-weight:600}
+.tag{display:inline-block;padding:1px 9px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:12px;font-size:.78rem;color:var(--mut)}
+.tag.lu{color:var(--gold);border-color:var(--gold)}
+input[type=text],input[type=search]{width:100%;padding:11px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;font:inherit}
+.chips button,.btn{padding:10px 14px;margin:6px 6px 0 0;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;font:inherit}
+.chips button.on{border-color:var(--pri);color:var(--pri)}
+.btn{display:block;width:100%;border-radius:8px;text-align:center;background:#0f766e;border:0;font-weight:600;margin:8px 0}
+.btn.sec{background:var(--card);border:1px solid var(--line);font-weight:400}
+.btn.bad{background:none;border:1px solid var(--bad);color:var(--bad)}
+input[type=file]{width:100%;color:var(--txt);margin:6px 0}
+p{margin:0 0 8px}
+.nar{white-space:pre-wrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{color:var(--mut);font-size:.75rem}
+.dia{position:relative;padding:9px 0;border-radius:8px;background:var(--card);cursor:pointer}
+.dia.tem{border:1px solid var(--pri)}
+.dia.lu{border-color:var(--gold);color:var(--gold)}
+.dia.sel{background:#134e4a}
+.dia b{position:absolute;top:1px;right:4px;font-size:.65rem;color:var(--mut)}
+.big{width:100%;border-radius:10px;margin:6px 0}
+.row{display:flex;justify-content:space-between;align-items:center}
+details summary{cursor:pointer;color:var(--mut)}
+.out{white-space:pre-wrap;font-size:.85rem;color:var(--mut)}
+.fr{border-bottom:1px solid var(--line);padding:8px 0}
+.fn{font-weight:600}
+.fp{font:.75rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);word-break:break-all}
+.fv{margin-top:2px;word-break:break-word}
+select,textarea,input[type=date],input[type=time],input[type=number],input[type=datetime-local]{width:100%;padding:10px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;font:inherit;margin:4px 0}
+label.m{display:block;margin-top:6px}
+nav button{font-size:.82rem}
+.br{display:flex;align-items:center;gap:8px;margin:6px 0}
+.bl{flex:0 0 38%;font-size:.85rem}
+.bt{flex:1;background:#0b1220;border-radius:4px;height:14px}
+.bf{background:var(--pri);height:100%;border-radius:4px}
+.bf.g{background:var(--gold)}
+.bn{flex:0 0 96px;text-align:right;font-size:.82rem}
+.hv{display:flex;align-items:flex-end;height:110px;gap:2px;border-bottom:1px solid var(--line)}
+.hv div{flex:1;background:var(--pri);border-radius:2px 2px 0 0;min-height:1px}
+.hl{display:flex;gap:2px}
+.hl span{flex:1;text-align:center;font-size:.6rem;color:var(--mut)}
+nav button{font-size:.9rem}
+.sens{position:relative}
+.sens .blur{filter:blur(7px);pointer-events:none;user-select:none}
+.sens .btn{margin-top:8px}
+.bloq{opacity:.45;pointer-events:none}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  header,main{max-width:1180px;margin-left:228px;margin-right:auto;padding-left:24px;padding-right:24px}
+  nav{top:0;bottom:0;right:auto;width:204px;flex-direction:column;justify-content:flex-start;padding:16px 8px;border-top:0;border-right:1px solid var(--line)}
+  nav button{flex:none;text-align:left;padding:13px 14px;border-radius:8px;font-size:1rem}
+  nav button.on{background:#134e4a}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start}
+  .grade > .card{margin:0}
+  .grade > p,.grade > button,.grade > input{grid-column:1/-1}
+  #res,#lures{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+  #res > .card,#lures > .card{margin:0}
+  .cal{max-width:760px}
+  svg{max-height:78vh}
+}
+.tb{width:100%;border-collapse:collapse;font-size:.85rem}
+.tb th,.tb td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+svg [data-p="no"],svg [data-p="no"] *{touch-action:none;cursor:grab}
+svg{-webkit-user-select:none;user-select:none}
+.pt{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--mut)}
+.pt.sem_sonho{background:#60a5fa}.pt.nao_registrei{background:#fb923c}.pt.outro{background:#a78bfa}.pt.so_texto{background:#8a99b0}
+.help{font-size:.75rem;color:var(--mut);display:block;margin-top:4px;line-height:1.4}
+.hbox{background:rgba(45,212,191,.1);border-left:3px solid #2dd4bf;padding:10px;margin-top:10px;font-size:.85rem;border-radius:4px}
+</style>
+</head>
+<body>
+<header><h1>Meu Diário de Sonhos</h1><small id="bk"></small></header>
+<main id="app"></main>
+<nav>
+  <button data-a="nav" data-v="lista" data-g="lista">Sonhos</button>
+  <button data-a="nav" data-v="graf" data-g="graf">Análise</button>
+  <button data-a="nav" data-v="est" data-g="est">Registro</button>
+  <button data-a="nav" data-v="dados" data-g="dados">Dados</button>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/* ---------- Rótulos em português simples ---------- */
+const L = {
+  loc: {conhecido:'Lugar conhecido', conhecido_alterado:'Conhecido, mas diferente', desconhecido:'Desconhecido'},
+  obj: {ancora_tatica_seguranca:'Proteção ou segurança', dispositivo_tecnologico_logico:'Aparelho ou tecnologia', veiculo_deslocamento:'Meio de transporte', totem_ancora_metaconsciente:'Lembrete de estar sonhando', ludico_estrategico:'Objeto de busca ou meta', cenico_passivo:'Só cenário'},
+  pn: {ameaca_tensao:'Ameaça ou tensão', incongruencia_estranheza:'Estranheza', prazer_euforia:'Prazer ou euforia', frustracao_bloqueio:'Frustração ou bloqueio', neutro_observador:'Neutro, como observador'},
+  pd: {alivio_tranquilidade:'Alívio ou tranquilidade', agitacao_ansiedade:'Agitação ou ansiedade', nostalgia_reflexao:'Nostalgia ou reflexão', diversao_satisfacao:'Diversão ou satisfação', confusao_desconforto:'Confusão ou desconforto', neutro_observador:'Neutro, como observador'},
+  sono: {plantao_noturno:'Plantão noturno', bico_noturno:'Bico noturno', noite_folga:'Noite de folga', cochilo_diurno_folga:'Cochilo de dia (folga)', cochilo_diurno_plantao:'Cochilo de dia (plantão)', outro:'Outro'},
+  tec: {wbtb:'Acordar e voltar a dormir', mild:'Repetir a intenção ao adormecer', ssild:'Alternar a atenção dos sentidos', outra:'Outra técnica'},
+  lab: {forma:'Forma', contexto:'Contexto', acao:'Ação', consciencia:'Consciência'}
+};
+const lab = (m, k) => k == null ? '—' : (m[k] || String(k).replace(/_/g, ' '));
+
+/* ---------- Banco (gaveta própria: SASP_V15) ---------- */
+let DB;
+const abrir = () => new Promise((res, rej) => {
+  const r = indexedDB.open('SASP_V15', 4);
+  r.onupgradeneeded = () => ['sonhos', 'imagens', 'thumbs', 'config', 'eventos', 'dias'].forEach(n => { if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n, {keyPath: 'id'}); });
+  r.onsuccess = () => res(r.result);
+  r.onerror = () => rej(r.error);
+});
+const rq = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const st = (n, m) => DB.transaction(n, m || 'readonly').objectStore(n);
+const getAll = n => rq(st(n).getAll());
+const getKeys = n => rq(st(n).getAllKeys());
+const get = (n, k) => rq(st(n).get(k));
+const put = (n, v) => rq(st(n, 'readwrite').put(v));
+const del = (n, k) => rq(st(n, 'readwrite').delete(k));
+
+/* ---------- Estado ---------- */
+const hoje = new Date();
+const S = {v: 'lista', q: '', f: 'todos', sel: null, y: hoje.getFullYear(), m: hoje.getMonth(), dia: null, sonhos: [], imgs: new Set(), msg: ''};
+async function carregar() {
+  S.sonhos = (await getAll('sonhos')).sort((a, b) => b.id.localeCompare(a.id));
+  S.imgs = new Set(await getKeys('imagens'));
+  S.ev = await getAll('eventos');
+  S.dias = await getAll('dias');
+  S.cfg = (await get('config', 'aliases')) || S.cfg;
+  S.cfg.mapa = S.cfg.mapa || {}; S.cfg.ignorar = S.cfg.ignorar || []; S.cfg.mapaL = S.cfg.mapaL || {}; S.cfg.ignorarL = S.cfg.ignorarL || []; S.cfg.desc = S.cfg.desc || {};
+}
+
+/* ---------- Utilidades ---------- */
+const dmy = s => s ? s.split('-').reverse().join('/') : '—';
+const dur = m => m == null ? '' : (m >= 60 ? Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0') : m + ' min');
+const mins = (a, b) => {
+  if (!a || !b) return null;
+  const [h1, m1] = a.split(':').map(Number), [h2, m2] = b.split(':').map(Number);
+  let d = (h2 * 60 + m2) - (h1 * 60 + m1);
+  return d < 0 ? d + 1440 : d;
+};
+const latencia = d => {
+  const r = d.registrado_em, h = d.tempo && d.tempo.hora_desperta;
+  if (!r || !h || !d.data) return null;
+  const m = Math.round((new Date(String(r).replace(' ', 'T') + ':00') - new Date(d.data + 'T' + h + ':00')) / 60000);
+  return isNaN(m) || m < 0 ? null : m;
+};
+const lucido = d => !!(d.lucidez && d.lucidez.ocorreu);
+const texto = d => [d.titulo, d.narrativa, (d.tags || []).join(' '), d.notas_sonhador,
+  ...((d.entidades && d.entidades.personagens) || []).map(x => x.nome + ' ' + (x.relacao_vigilia || '')),
+  ...((d.entidades && d.entidades.locais) || []).map(x => x.nome),
+  ...((d.entidades && d.entidades.objetos) || []).map(x => x.nome)].join(' ');
+function baixar(nome, obj) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function cab() {
+  let t = null;
+  try { t = localStorage.getItem('sasp_bk'); } catch (e) {}
+  $('#bk').textContent = S.sonhos.length + ' sonho(s) · último backup: ' + (t ? dmy(t.slice(0, 10)) : 'nunca');
+}
+async function redim(file, max, q) {
+  const b = await createImageBitmap(file);
+  const k = Math.min(1, max / Math.max(b.width, b.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+  c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', q));
+}
+async function pintarImgs() {
+  for (const im of document.querySelectorAll('img[data-th]')) {
+    const t = await get(im.dataset.st || 'thumbs', im.dataset.th);
+    if (t) im.src = URL.createObjectURL(t.blob);
+  }
+}
+
+/* ---------- Telas ---------- */
+const card0 = d => `<div class="card item" data-a="abrir" data-v="${esc(d.id)}">
+  ${S.imgs.has(d.id) ? `<img data-th="${esc(d.id)}" alt="">` : '<div class="ph"></div>'}
+  <div><div class="t">${esc(d.titulo || d.id)}</div>
+  <div class="m">${dmy(d.data)} · vividez ${esc(d.vividez == null ? '—' : d.vividez)}/5</div>
+  ${lucido(d) ? '<span class="tag lu">Lucidez</span>' : ''}${d.lucidez && d.lucidez.pre_lucidez === true ? '<span class="tag lu">Pré-lucidez</span>' : ''}${museu(d) ? '<span class="tag">Memória antiga</span>' : ''}${(d.tags || []).slice(0, 3).map(x => `<span class="tag">${esc(x.replace(/_/g, ' '))}</span>`).join('')}</div></div>`;
+
+function filtrados() {
+  const q = norm(S.q);
+  return S.sonhos.filter(d => (S.f === 'lucidos' ? lucido(d) : S.f === 'prelucidos' ? !!(d.lucidez && d.lucidez.pre_lucidez === true) : true) && (!q || norm(texto(d)).includes(q)));
+}
+function pintarLista() {
+  const a = filtrados();
+  $('#res').innerHTML = a.length ? a.map(card).join('') : '<p class="m">Nenhum sonho encontrado.</p>';
+  pintarImgs();
+}
+function vLista() {
+  const ch = (f, t) => `<button class="${S.f === f ? 'on' : ''}" data-a="filtro" data-v="${f}">${t}</button>`;
+  return `<button class="btn" data-n="abrir">+ Novo sonho</button><input type="search" id="q" placeholder="Buscar em tudo (texto, nomes, temas)" value="${esc(S.q)}">
+  <div class="chips">${ch('todos', 'Todos')}${ch('lucidos', 'Com lucidez')}${ch('prelucidos', 'Com pré-lucidez')}</div><div id="res"></div>`;
+}
+
+const sec = (t, h) => h ? `<div class="card"><h3>${t}</h3>${h}</div>` : '';
+const li = (a, b) => (b == null || b === '') ? '' : `<p><span class="m">${a}</span><br>${esc(b)}</p>`;
+function vDetalhe(d) {
+  const e = d.entidades || {}, c = d.contexto_vigilia || {}, em = d.emocoes || {}, sn = d.sono || {}, tp = d.tempo || {}, lu = d.lucidez || {};
+  const dsono = mins(tp.hora_inicio_sono, tp.hora_desperta), lt = latencia(d);
+  const dp = tp.despertares_previos;
+  const pers = (e.personagens || []).map(p => `<p><b>${esc(p.nome)}</b> — ${esc(p.papel_na_cena)}<br><span class="m">Na vigília: ${esc(p.relacao_vigilia || '—')}</span></p>`).join('');
+  const locs = (e.locais || []).map(x => `<p><b>${esc(x.nome)}</b> <span class="m">· ${lab(L.loc, x.tipo)}</span></p>`).join('');
+  const objs = (e.objetos || []).map(x => `<p><b>${esc(x.nome)}</b> <span class="m">· ${lab(L.obj, x.categoria)}</span><br>${esc(x.papel)}</p>`).join('');
+  const es = c.estimulo_externo || {}, rd = c.residuo_diurno || {};
+  const audio = es.presente === false ? 'Sem áudio durante o sono' : (es.presente ? 'Áudio tocando durante o sono' : '') +
+    (es.presente ? (es.incorporado ? ' · apareceu no sonho' : ' · não apareceu no sonho') : '');
+  const gat = (Array.isArray(lu.gatilhos_perdidos) ? lu.gatilhos_perdidos : []).map(g => `<p><span class="tag">${lab(L.lab, g.categoria_laberge)}</span> ${esc(g.descricao)}</p>`).join('');
+  const tec = (sn.tecnicas || []).map(t => lab(L.tec, t)).join(', ');
+  return `<button class="btn sec" data-a="voltar">← Voltar</button>
+  <h2>${esc(d.titulo || d.id)}</h2>
+  <p class="m">${dmy(d.data)} · ${esc(d.id)}</p>
+  ${S.imgs.has(d.id) ? `<img class="big" data-th="${esc(d.id)}" data-st="imagens" alt="Pintura do sonho">` : ''}
+  <label class="m">${S.imgs.has(d.id) ? 'Trocar a pintura' : 'Adicionar pintura'}<input type="file" accept="image/*" data-anexar="${esc(d.id)}"></label>
+  ${sec('Quando', `<p>Acordou às <b>${esc(tp.hora_desperta || '—')}</b>${tp.hora_inicio_sono ? ' · começou a dormir às ' + esc(tp.hora_inicio_sono) : ''}${dsono != null ? ' (cerca de ' + dur(dsono) + ' depois)' : ''}</p>` +
+    (dp == null ? '' : `<p>Acordou ${dp === 0 ? 'nenhuma vez' : (tp.despertares_minimo ? 'pelo menos ' + dp + ' vez(es)' : dp + ' vez(es)')} antes deste despertar</p>`) +
+    (lt != null ? `<p class="m">Registrado ${dur(lt)} depois de acordar</p>` : ''))}
+  ${sec('O sonho', `<div class="nar">${esc(d.narrativa)}</div>`)}
+  ${sec('Pessoas', pers)}${sec('Lugares', locs)}${sec('Objetos', objs)}
+  ${sec('O que sentiu', li('No sonho', em.no_sonho && (em.no_sonho.relato + ' · ' + lab(L.pn, em.no_sonho.polo))) + li('Ao acordar', em.ao_despertar && (em.ao_despertar.relato + ' · ' + lab(L.pd, em.ao_despertar.polo))) + li('Intensidade', d.vividez != null ? d.vividez + ' de 5' : ''))}
+  ${sec('Vigília e sono', li('Fatos recentes que reapareceram', rd.presente ? (rd.detalhes || 'Sim') : '') + li('Áudio', audio) + li('Sobre o áudio', es.detalhes) + li('Notas do contexto', c.notas_livres) +
+    li('Tipo de sono', sn.tipo ? lab(L.sono, sn.tipo) : '') + li('Álcool', sn.alcool == null ? '' : (sn.alcool ? 'Sim' : 'Não')) + li('Técnicas', tec))}
+  ${sec('Lucidez', li('Houve lucidez', lu.ocorreu == null ? '' : (lu.ocorreu ? 'Sim' : 'Não')) + li('Notas', lu.notas) +
+    (gat ? `<h3 style="margin-top:10px">Sinais que passaram batido</h3>${gat}<p class="m">Forma = aparência estranha · Contexto = quem, onde ou quando impossível · Ação = o que se faz de estranho · Consciência = pensamento ou sensação estranha</p>` : ''))}
+  ${sec('Temas', (d.tags || []).map(x => `<span class="tag">${esc(x.replace(/_/g, ' '))}</span>`).join(''))}
+  ${sec('Notas do narrador', d.notas_sonhador ? `<div class="nar">${esc(d.notas_sonhador)}</div>` : '')}
+  <details class="card"><summary>Texto original do relato</summary><div class="nar">${esc(d.transcricao_original)}</div></details>
+  <button class="btn sec" data-a="baixar1" data-v="${esc(d.id)}">Baixar este sonho (arquivo)</button>
+  <button class="btn bad" data-a="apagar" data-v="${esc(d.id)}">Apagar este sonho</button>`;
+}
+
+
+function vDados() {
+  return `<div class="card"><h3>Backup</h3>
+  <p>As pinturas não entram nos backups: elas continuam na sua pasta de imagens e podem ser importadas de novo.</p>
+  <button class="btn" data-a="backup">Exportar pessoal (tudo)</button>
+  <p class="m">Leva todos os sonhos, inclusive os sensíveis, sem cifra. Guarde só com você.</p>
+  <button class="btn sec" data-a="backupA">Exportar para análise</button>
+  <p class="m">Deixa de fora ${S.sonhos.filter(sens).length} sonho(s) sensível(is), e os nomes que só existem neles.</p></div>
+  ${vReparo()}
+  <div class="card"><h3>Importar backup</h3>
+  <p>Restaura sonhos, eventos, notas do dia, aliases, lugares e descrições de um backup (pessoal ou para análise). Se algum sonho já existir, o app pergunta uma vez se substitui todos.</p>
+  <input type="file" id="fb" accept=".json,application/json"></div>
+  <div class="card"><h3>Importar sonhos</h3>
+  <p>Escolha um ou vários arquivos de sonho (.json), de uma vez. Se algum já existir, o app pergunta uma vez se substitui todos, e a pintura é mantida. No fim, mostra um resumo do lote.</p>
+  <input type="file" id="fj" accept=".json,application/json" multiple></div>
+  <div class="card"><h3>Importar eventos</h3>
+  <p>Escolha um ou vários arquivos de evento (.json), como os que cada evento baixa. Se o sonho ligado ainda não existir, o evento entra e o vínculo se completa quando o sonho chegar.</p>
+  <input type="file" id="fe" accept=".json,application/json" multiple></div>
+  <div class="card"><h3>Importar pinturas</h3>
+  <p>Escolha as imagens. Só entram as que têm o nome do sonho, como <b>20260722-0540.jpg</b>. Os prints com final extra (-0, -1) são ignorados.</p>
+  <input type="file" id="fi" accept="image/*" multiple></div>
+  ${S.pend ? `<div class="card"><h3>Já existem</h3><p>${S.pend.ja} item(ns) deste lote já existem na base. O que fazer?</p>
+  <button class="btn" data-i="subst">Substituir todos (o anterior vai para o histórico)</button>
+  <button class="btn sec" data-i="manter">Manter os existentes e importar só os novos</button>
+  <button class="btn sec" data-i="cancel">Cancelar</button></div>` : ''}
+  ${S.msg ? `<div class="card out">${esc(S.msg)}</div>` : ''}`;
+}
+
+/* ---------- Render ---------- */
+
+/* ---------- Ações ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-a]');
+  if (!t) return;
+  const a = t.dataset.a, v = t.dataset.v;
+  if (a === 'nav') { S.v = v; S.msg = ''; S.rev = new Set(); }
+  else if (a === 'abrir') { S.ant = S.v; S.sel = v; S.v = 'det'; window.scrollTo(0, 0); }
+  else if (a === 'voltar') S.v = S.ant || 'lista';
+  else if (a === 'filtro') S.f = v;
+  else if (a === 'mes') { S.m += Number(v); if (S.m < 0) { S.m = 11; S.y--; } if (S.m > 11) { S.m = 0; S.y++; } S.dia = null; }
+  else if (a === 'dia') { S.dia = S.dia === v ? null : v; S.diaApagar = null; S.diaMsg = ''; }
+  else if (a === 'baixar1') { const d = S.sonhos.find(x => x.id === v); if (d) baixar(d.id + '.json', d); return; }
+  else if (a === 'apagar') {
+    if (!confirm('Apagar o sonho ' + v + ' e a pintura dele deste aparelho? O backup e os arquivos não são afetados.')) return;
+    await del('sonhos', v); await del('imagens', v); await del('thumbs', v);
+    await carregar(); S.v = 'lista';
+  }
+  else if (a === 'backup' || a === 'backupA') S.msg = fazBackup(a === 'backupA');
+  render();
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; pintarLista(); } });
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.id === 'fj') { await impJSON(t.files); try { t.value = ''; } catch (er) {} }
+  else if (t.id === 'fb') { await impJSON(t.files, true); try { t.value = ''; } catch (er) {} }
+  else if (t.id === 'fe') { await impJSON(t.files, false, true); try { t.value = ''; } catch (er) {} }
+  else if (t.id === 'fi') await impImgs(t.files);
+  else if (t.dataset.anexar && t.files[0]) { await guardarImg(t.dataset.anexar, t.files[0]); await carregar(); render(); }
+});
+
+async function guardarImg(id, file) {
+  await put('imagens', {id, blob: await redim(file, 1280, 0.85)});
+  await put('thumbs', {id, blob: await redim(file, 240, 0.7)});
+}
+async function impImgs(files) {
+  let ok = 0, ign = 0; const sem = [];
+  for (const f of files) {
+    const m = f.name.match(/^(\d{8}-\d{4})\.(jpe?g|png|webp)$/i);
+    if (!m) { ign++; continue; }
+    if (!S.sonhos.some(d => d.id === m[1])) { sem.push(f.name); continue; }
+    try { await guardarImg(m[1], f); ok++; } catch (er) { sem.push(f.name + ' (erro ao ler)'); }
+  }
+  await carregar();
+  S.msg = ok + ' pintura(s) importada(s). ' + ign + ' ignorada(s) pelo nome.' + (sem.length ? '\nSem sonho correspondente:\n- ' + sem.join('\n- ') : '');
+  render();
+}
+
+/* ---------- Análise: gráficos e qualidade dos dados ---------- */
+const museu = d => (d.tags || []).includes('memoria_retrospectiva') || !!(d._meta && d._meta.museu);
+const base = () => S.museu ? S.sonhos : S.sonhos.filter(d => !museu(d));
+Object.assign(S, {museu: false, qf: null});
+const GRUPO = {lista: 'lista', cal: 'lista', graf: 'graf', pess: 'graf', lug: 'graf', mapa: 'graf', pesq: 'graf', qual: 'graf', est: 'est', luc: 'est', prel: 'est', ev: 'est', solt: 'lista', novo: 'lista', dados: 'dados'};
+const num = v => typeof v === 'number' && !isNaN(v);
+const f1 = x => x.toFixed(1).replace('.', ',');
+const media = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+function cats(a, f) {
+  const m = {}; let n = 0;
+  a.forEach(d => { const k = f(d); if (k != null && k !== '') { m[k] = (m[k] || 0) + 1; n++; } });
+  return {m, n};
+}
+function barras(titulo, c, rot, nota, total) {
+  const ks = Object.keys(c.m).sort((x, y) => c.m[y] - c.m[x]), mx = Math.max(1, ...ks.map(k => c.m[k]));
+  return '<div class="card"><h3>' + titulo + '</h3>' + (ks.length ? ks.map(k =>
+    '<div class="br"><div class="bl">' + esc(rot(k)) + '</div><div class="bt"><div class="bf" style="width:' + (100 * c.m[k] / mx) + '%"></div></div><div class="bn">' + c.m[k] +
+    ' <span class="m">(' + Math.round(100 * c.m[k] / c.n) + '%)</span></div></div>').join('') : '<p class="m">Sem dados.</p>') +
+    '<p class="m">' + (c.txt || ('Base: ' + c.n + ' de ' + total + ' sonho(s) com este dado.')) + (nota ? ' ' + nota : '') + '</p></div>';
+}
+function museuBar() {
+  const n = S.sonhos.filter(museu).length;
+  if (!n) return '';
+  return '<p class="m">' + (S.museu ? 'Incluindo ' : 'Ocultando ') + n + ' memória(s) antiga(s) (por exemplo, do LucidMe) nas contas.</p>' +
+    '<button class="btn sec" data-q="museu">' + (S.museu ? 'Ocultar memórias antigas' : 'Mostrar memórias antigas') + '</button>';
+}
+function subtabs() {
+  const ch = (v, t) => '<button class="' + (S.v === v ? 'on' : '') + '" data-a="nav" data-v="' + v + '">' + t + '</button>';
+  const g = GRUPO[S.v];
+  if (S.v === 'novo') return '';
+  if (g === 'lista') return '<div class="chips">' + ch('lista', 'Lista') + ch('cal', 'Calendário') + ch('solt', 'Eventos soltos (' + evSoltos().length + ')') + '</div>';
+  if (g === 'graf') return '<div class="chips">' + ch('graf', 'Gráficos') + ch('pess', 'Pessoas') + ch('lug', 'Lugares') + ch('mapa', 'Mapa') + ch('pesq', 'Pesquisa') + ch('qual', 'Qualidade') + '</div>' + (S.v === 'pesq' ? '' : museuBar());
+  if (g === 'est') return '<div class="chips">' + ch('est', 'Estrutura') + ch('luc', 'Lucidez') + ch('prel', 'Pré-lucidez') + ch('ev', 'Eventos') + '</div>';
+  return '';
+}
+function vGraf() {
+  const a = base(), n = a.length;
+  if (!n) return '<p class="m">Nenhum sonho nas contas. Se todos forem memórias antigas, use "Mostrar memórias antigas".</p>';
+  const dts = a.map(d => d.data).filter(Boolean).sort();
+  const lb = a.filter(d => d.lucidez && typeof d.lucidez.ocorreu === 'boolean'), ln = lb.filter(d => d.lucidez.ocorreu).length;
+  const vv = a.map(d => d.vividez).filter(num);
+  const ex = a.filter(d => d.tempo && num(d.tempo.despertares_previos) && d.tempo.despertares_minimo !== true).map(d => d.tempo.despertares_previos);
+  const mi = a.filter(d => d.tempo && num(d.tempo.despertares_previos) && d.tempo.despertares_minimo === true).map(d => d.tempo.despertares_previos);
+  const resumo = '<div class="card"><h3>Resumo</h3>' +
+    '<p>' + n + ' sonho(s)' + (dts.length ? ' <span class="m">· de ' + dmy(dts[0]) + ' a ' + dmy(dts[dts.length - 1]) + '</span>' : '') + '</p>' +
+    '<p>Com lucidez: ' + (lb.length ? ln + ' de ' + lb.length + ' (' + Math.round(100 * ln / lb.length) + '%)' : 'sem resposta') + (lb.length < n ? ' <span class="m">· ' + (n - lb.length) + ' sem resposta, fora da conta</span>' : '') + '</p>' +
+    '<p>Intensidade média: ' + (vv.length ? f1(media(vv)) + ' de 5 <span class="m">(base: ' + vv.length + ' de ' + n + ')</span>' : 'sem dados') + '</p>' +
+    '<p>Vezes que acordou antes: ' + (ex.length ? f1(media(ex)) + ' em média <span class="m">(só números exatos: ' + ex.length + ' sonhos)</span>' : 'sem números exatos') +
+    (mi.length ? '<br><span class="m">À parte, ' + mi.length + ' sonho(s) com contagem mínima (pelo menos ' + mi.join(', ') + ')</span>' : '') + '</p>' +
+    '<p class="m">' + (n < 10 ? 'Com menos de 10 sonhos, leia como tendência, não como resultado. ' : 'Grupos com menos de 10 sonhos continuam sendo só indícios. ') + 'Dado ausente nunca conta como "não": ele fica fora da conta.</p></div>';
+  const no = cats(a, d => d.emocoes && d.emocoes.no_sonho && d.emocoes.no_sonho.polo);
+  const ac = cats(a, d => d.emocoes && d.emocoes.ao_despertar && d.emocoes.ao_despertar.polo);
+  const comLista = a.filter(d => d.lucidez && Array.isArray(d.lucidez.gatilhos_perdidos));
+  const sinais = comLista.flatMap(d => d.lucidez.gatilhos_perdidos);
+  const sc = cats(sinais.map(g => ({g})), x => x.g.categoria_laberge);
+  sc.txt = 'Conta sinais, e não sonhos: ' + sinais.length + ' sinais em ' + comLista.length + ' sonho(s) com a lista preenchida. Forma = aparência estranha · Contexto = quem, onde ou quando impossível · Ação = o que se faz de estranho · Consciência = pensamento ou sensação estranha';
+  const grupos = {};
+  a.forEach(d => { const k = d.sono && d.sono.tipo; if (!k) return; const g = grupos[k] = grupos[k] || {n: 0, r: 0, l: 0}; g.n++; if (d.lucidez && typeof d.lucidez.ocorreu === 'boolean') { g.r++; if (d.lucidez.ocorreu) g.l++; } });
+  const ks = Object.keys(grupos).sort((x, y) => grupos[y].n - grupos[x].n), tn = ks.reduce((s, k) => s + grupos[k].n, 0), mx = Math.max(1, ...ks.map(k => grupos[k].n));
+  const sono = '<div class="card"><h3>Sonhos por tipo de sono</h3>' + (ks.length ? ks.map(k => {
+    const g = grupos[k];
+    return '<div class="br"><div class="bl">' + esc(lab(L.sono, k)) + '</div><div class="bt"><div class="bf" style="width:' + (100 * g.n / mx) + '%"></div></div><div class="bn">' + g.n + ' <span class="m">· ' + (g.r ? g.l + ' de ' + g.r + ' lúcidos' : 'sem resposta') + '</span></div></div>';
+  }).join('') : '<p class="m">Sem dados.</p>') + '<p class="m">Base: ' + tn + ' de ' + n + ' sonho(s) com o tipo de sono. A lucidez só conta quem respondeu. Com menos de 10 por tipo, é só um indício.</p></div>';
+  const h = Array(24).fill(0); let nh = 0;
+  a.forEach(d => { const t = d.tempo && d.tempo.hora_desperta; if (t) { h[Number(t.slice(0, 2))]++; nh++; } });
+  const mh = Math.max(1, ...h), top = h.indexOf(Math.max(...h));
+  const hora = '<div class="card"><h3>Hora em que você acordou</h3>' + (nh ? '<div class="hv">' + h.map((v, i) => '<div title="' + i + 'h: ' + v + '" style="height:' + (100 * v / mh) + '%"></div>').join('') + '</div><div class="hl">' +
+    h.map((_, i) => '<span>' + (i % 3 === 0 ? i : '') + '</span>').join('') + '</div><p class="m">Mais comum: ' + top + 'h (' + h[top] + ' sonho(s)). ' : '<p class="m">Sem dados. ') +
+    'Base: ' + nh + ' de ' + n + ' sonho(s) com a hora.</p></div>';
+  return resumo + barras('Sentimento no sonho', no, k => lab(L.pn, k), '', n) + barras('Sentimento ao acordar', ac, k => lab(L.pd, k), '', n) +
+    barras('Sinais que passaram batido', sc, k => lab(L.lab, k), '', n) + sono + hora;
+}
+const CAMPOS = [
+  ['Hora do despertar', d => !(d.tempo && d.tempo.hora_desperta)],
+  ['Primeiro adormecer do período', d => !(d.tempo && d.tempo.hora_inicio_sono)],
+  ['Vezes que acordou antes', d => !d.tempo || d.tempo.despertares_previos == null],
+  ['Quando foi registrado', d => !d.registrado_em],
+  ['Intensidade do sonho', d => d.vividez == null],
+  ['Sentimento no sonho', d => !(d.emocoes && d.emocoes.no_sonho && d.emocoes.no_sonho.polo)],
+  ['Sentimento ao acordar', d => !(d.emocoes && d.emocoes.ao_despertar && d.emocoes.ao_despertar.polo)],
+  ['Tipo de sono', d => !(d.sono && d.sono.tipo)],
+  ['Houve lucidez?', d => !d.lucidez || d.lucidez.ocorreu == null],
+  ['Pré-lucidez (nos sem lucidez)', d => !!d.lucidez && d.lucidez.ocorreu === false && d.lucidez.pre_lucidez == null],
+  ['Detalhe da pré-lucidez (nos com pré-lucidez)', d => plEstado(d) === 'ok' && !temPL(d)],
+  ['Fato das últimas 48 horas', d => !(d.contexto_vigilia && d.contexto_vigilia.residuo_diurno) || d.contexto_vigilia.residuo_diurno.presente == null],
+  ['Fato de dias ou semanas atrás', d => !(d.contexto_vigilia && d.contexto_vigilia.residuo_tardio) || d.contexto_vigilia.residuo_tardio.presente == null],
+  ['Temas (tags)', d => d.tags == null]
+];
+function vQualidade() {
+  const a = base(), n = a.length;
+  if (!n) return '<p class="m">Nenhum sonho nas contas.</p>';
+  return '<p class="m">Quanto mais completo o diário, mais confiáveis os gráficos. Toque num item para ver quais sonhos faltam e corrigir na aba Registro.</p>' +
+    CAMPOS.map((c, i) => {
+      const falta = a.filter(c[1]), p = Math.round(100 * falta.length / n);
+      return '<div class="card"><div data-q="qf" data-v="' + i + '" style="cursor:pointer"><b>' + esc(c[0]) + '</b><br><span class="m">' + falta.length + ' de ' + n + ' sem dado (' + p + '%)</span></div>' +
+        '<div class="bt" style="margin-top:6px"><div class="bf g" style="width:' + p + '%"></div></div>' +
+        (S.qf === i && falta.length ? '<p class="m" style="margin-top:8px">Toque no sonho para corrigir:</p>' + falta.map(d => '<p><a data-q="estabrir" data-v="' + esc(d.id) + '" style="cursor:pointer;color:var(--pri)">' + dmy(d.data) + ' · ' + esc(sens(d) && !S.rev.has(d.id) ? 'Sonho sensível' : (d.titulo || d.id)) + '</a></p>').join('') : '') + '</div>';
+    }).join('');
+}
+const seguro = f => { try { return f(); } catch (er) { return '<div class="card"><h3>Erro nesta tela</h3><p>' + esc(er && er.message) + '</p><p class="m">Mande um print desta mensagem.</p></div>'; } };
+function render() {
+  const g = GRUPO[S.v === 'det' ? (S.ant || 'lista') : S.v] || 'lista';
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+  const a = $('#app');
+  if (S.v === 'det') { const d = S.sonhos.find(x => x.id === S.sel); a.innerHTML = d ? seguro(() => vDetalhe(d)) : ''; pintarImgs(); }
+  else {
+    const V = {lista: vLista, cal: vCal, graf: vGraf, pess: vPessoas, lug: vLugares, mapa: vMapa2, pesq: vPesquisa, qual: vQualidade, est: vEst, luc: vLucidez, prel: vPreLuc, ev: vEventos, solt: vSoltos, novo: vNovo, dados: vDados};
+    const gr = ['graf', 'qual', 'dados'].includes(S.v);
+    a.innerHTML = subtabs() + (gr ? '<div class="grade">' : '') + seguro(V[S.v] || vLista) + (gr ? '</div>' : '');
+    if (S.v === 'lista') pintarLista(); else pintarImgs();
+  }
+  cab();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-q]');
+  if (!t) return;
+  const a = t.dataset.q, v = t.dataset.v;
+  if (a === 'museu') S.museu = !S.museu;
+  else if (a === 'qf') S.qf = S.qf === Number(v) ? null : Number(v);
+  else if (a === 'estabrir') {
+    const d = S.sonhos.find(x => x.id === v);
+    if (!d) return;
+    S.v = 'est'; E.id = v; E.dr = novoDraft(d); E.aba = 'editar'; E.rev = ''; E.msg = '';
+    window.scrollTo(0, 0);
+  }
+  render();
+});
+
+/* ---------- Pessoas e lugares: aliases, descrições e mapa ---------- */
+Object.assign(S, {mt: 'p', pmin: true, pn: null, ex: null, cfg: {id: 'aliases', mapa: {}, ignorar: [], mapaL: {}, ignorarL: [], desc: {}}});
+const GEN = new Set(['moca', 'cara', 'amiga', 'amigo', 'galera', 'pessoal', 'operarios', 'mulher', 'homem', 'crianca', 'pessoas', 'gente', 'figurantes', 'vizinho', 'vizinha']);
+const cm = t => t === 'l' ? 'mapaL' : 'mapa', ci = t => t === 'l' ? 'ignorarL' : 'ignorar';
+function entes(t) {
+  const lugar = t === 'l', mapa = S.cfg[cm(t)] || {}, P = {}, anon = {};
+  base().forEach(d => ((d.entidades && d.entidades[lugar ? 'locais' : 'personagens']) || []).forEach(p => {
+    const nome = String(p.nome || '').trim();
+    if (!nome || norm(nome) === 'narrador') return;
+    if (!lugar && (/desconhec|nao identific|mistura/.test(norm(p.relacao_vigilia || '')) || GEN.has(norm(nome)))) { anon[nome] = (anon[nome] || 0) + 1; return; }
+    const principal = mapa[norm(nome)] || nome, k = norm(principal);
+    const o = P[k] = P[k] || {k, nome: principal, ds: new Set(), vars: new Set(), rel: {}};
+    o.ds.add(d.id);
+    if (principal !== nome) o.vars.add(nome);
+    if (!lugar && p.relacao_vigilia) o.rel[d.id] = p.relacao_vigilia;
+  }));
+  return {P, anon};
+}
+const pessoas = () => entes('p');
+function ligacoes(nos) {
+  const por = {}, E = {};
+  nos.forEach(n => n.ds.forEach(id => (por[id] = por[id] || []).push(n)));
+  Object.values(por).forEach(a => { for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { const key = a[i].k + '||' + a[j].k; E[key] = E[key] || {a: a[i], b: a[j], w: 0}; E[key].w++; } });
+  return Object.values(E);
+}
+function sugestoes(t, P) {
+  const ks = Object.keys(P), out = [], ign = new Set(S.cfg[ci(t)] || []);
+  for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) {
+    const a = ks[i], b = ks[j], s = a.length <= b.length ? a : b, l = a.length <= b.length ? b : a;
+    if (s.length < 3 || !l.startsWith(s) || ign.has([a, b].sort().join('|'))) continue;
+    if ([...P[a].ds].some(id => P[b].ds.has(id))) continue;
+    out.push({a, b});
+  }
+  return out.slice(0, 6);
+}
+function layout(nos, ar, W, H) {
+  nos.forEach((n, i) => { const t = 2 * Math.PI * i / Math.max(1, nos.length); n.x = W / 2 + Math.cos(t) * W * 0.3; n.y = H / 2 + Math.sin(t) * H * 0.3; n.vx = 0; n.vy = 0; });
+  for (let it = 0; it < 300; it++) {
+    for (let i = 0; i < nos.length; i++) for (let j = i + 1; j < nos.length; j++) {
+      const a = nos[i], b = nos[j]; let dx = a.x - b.x, dy = a.y - b.y; const s = W / 360, d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2), f = 5000 * s * s / d2;
+      dx /= d; dy /= d; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+    }
+    ar.forEach(e => {
+      let dx = e.b.x - e.a.x, dy = e.b.y - e.a.y; const d = Math.sqrt(dx * dx + dy * dy) + 0.01, f = (d - 80 * (W / 360)) * 0.02 * Math.min(3, e.w);
+      dx /= d; dy /= d; e.a.vx += dx * f; e.a.vy += dy * f; e.b.vx -= dx * f; e.b.vy -= dy * f;
+    });
+    nos.forEach(n => {
+      n.vx += (W / 2 - n.x) * 0.004; n.vy += (H / 2 - n.y) * 0.004;
+      n.x = Math.max(34, Math.min(W - 34, n.x + n.vx * 0.85)); n.y = Math.max(34, Math.min(H - 40, n.y + n.vy * 0.85));
+      n.vx *= 0.6; n.vy *= 0.6;
+    });
+  }
+}
+async function salvarCfg() { await put('config', S.cfg); }
+function juntar(t, x, y, P) {
+  const m = S.cfg[cm(t)], ny = P[y].nome, ant = P[x].nome;
+  [ant].concat([...P[x].vars]).forEach(n => { m[norm(n)] = ny; });
+  Object.keys(m).forEach(k => { if (m[k] === ant) m[k] = ny; });
+  if (t === 'p') { const d = S.cfg.desc; if (d[x] && !d[y]) d[y] = d[x]; delete d[x]; }
+}
+function renomear(t, x, novo, P) {
+  const m = S.cfg[cm(t)], ant = P[x].nome;
+  [ant].concat([...P[x].vars]).forEach(n => { m[norm(n)] = novo; });
+  Object.keys(m).forEach(k => { if (m[k] === ant) m[k] = novo; });
+  if (t === 'p') { const d = S.cfg.desc, nk = norm(novo); if (d[x] != null && nk !== x) { if (!d[nk]) d[nk] = d[x]; delete d[x]; } }
+}
+function desfazer(t, x, P, so) {
+  const m = S.cfg[cm(t)], ant = P[x].nome;
+  if (so) delete m[so]; else Object.keys(m).forEach(k => { if (m[k] === ant) delete m[k]; });
+  if (t === 'p') delete S.cfg.desc[x];
+}
+const oculto = d => sens(d) && !S.rev.has(d.id);
+const lstSonhos = (ds, rel) => S.sonhos.filter(d => ds.has(d.id)).map(d => '<p><a data-a="abrir" data-v="' + esc(d.id) + '" style="cursor:pointer;color:var(--pri)">' + dmy(d.data) + ' · ' +
+  esc(oculto(d) ? 'Sonho sensível' : (d.titulo || d.id)) + '</a>' + (rel && rel[d.id] && !oculto(d) ? '<br><span class="m">Na vigília: ' + esc(rel[d.id]) + '</span>' : '') + '</p>').join('');
+function vEntes(t) {
+  const {P, anon} = entes(t), lista = Object.values(P).sort((a, b) => b.ds.size - a.ds.size || a.nome.localeCompare(b.nome));
+  const ex = (S.ex || '||').split('|'), noun = t === 'l' ? 'lugar' : 'pessoa';
+  const sg = sugestoes(t, P).map(s => '<div class="card"><p><b>' + esc(P[s.a].nome) + '</b> e <b>' + esc(P[s.b].nome) + '</b> parecem o mesmo ' + noun + '?</p>' +
+    '<button class="btn" data-p="sug" data-v="' + t + '|' + s.a + '|' + s.b + '">Juntar</button><button class="btn sec" data-p="nao" data-v="' + t + '|' + s.a + '|' + s.b + '">Não são o mesmo</button></div>').join('');
+  const linhas = lista.map(o => {
+    const modo = ex[0] === t && ex[1] === o.k ? ex[2] : '', bt = (m, tx) => '<button class="' + (modo === m ? 'on' : '') + '" data-p="ex" data-v="' + t + '|' + o.k + '|' + m + '">' + tx + '</button>';
+    const desc = t === 'p' ? S.cfg.desc[o.k] : null;
+    let painel = '';
+    if (modo === 'sonhos') painel = '<h3 style="margin-top:8px">Sonhos</h3>' + lstSonhos(o.ds, o.rel);
+    else if (modo === 'juntar') painel = '<p class="m">É o mesmo ' + noun + ' que:</p><select id="jsel">' + lista.filter(x => x.k !== o.k).map(x => '<option value="' + x.k + '">' + esc(x.nome) + '</option>').join('') + '</select><button class="btn" data-p="juntar" data-v="' + t + '|' + o.k + '">Confirmar</button>';
+    else if (modo === 'nome') painel = '<p class="m">Nome correto. Muda só aqui, nos gráficos e no mapa; o texto do sonho não muda. Se já existir, os dois serão juntados.</p><input type="text" id="rnome" value="' + esc(o.nome) + '"><button class="btn" data-p="renomear" data-v="' + t + '|' + o.k + '">Salvar nome</button>';
+    else if (modo === 'desc') painel = '<p class="m">Uma descrição única, guardada no cadastro (não nos sonhos). Se você separar a junção, ela é apagada.</p><textarea id="dtxt" rows="3">' + esc(desc || '') + '</textarea><button class="btn" data-p="descsalvar" data-v="' + o.k + '">Salvar descrição</button>' +
+      (desc ? '<button class="btn sec" data-p="descrem" data-v="' + o.k + '">Remover descrição</button>' : '') + '<h3 style="margin-top:8px">Como cada sonho descreve</h3>' + (Object.keys(o.rel).length ? S.sonhos.filter(d => o.rel[d.id]).map(d => '<p class="m">' + dmy(d.data) + ' · ' + esc(oculto(d) ? '(sonho sensível)' : o.rel[d.id]) + '</p>').join('') : '<p class="m">Sem descrições.</p>');
+    return '<div class="card"><b>' + esc(o.nome) + '</b><br><span class="m">' + o.ds.size + ' sonho(s)</span>' + (desc ? '<p class="m">Quem é: ' + esc(desc) + '</p>' : '') +
+      (o.vars.size ? '<p class="m">Também escrito: ' + [...o.vars].map(v => esc(v) + ' <a data-p="desf1" data-v="' + t + '|' + o.k + '|' + norm(v) + '" style="color:var(--bad);cursor:pointer">desfazer</a>').join(' · ') + '</p><button class="btn sec" data-p="desfT" data-v="' + t + '|' + o.k + '">Desfazer a junção inteira</button>' : '') +
+      '<div class="chips">' + bt('sonhos', 'Ver sonhos') + bt('nome', 'Corrigir nome') + bt('juntar', 'Juntar') + (t === 'p' ? bt('desc', 'Quem é') : '') + '</div>' + painel + '</div>';
+  }).join('');
+  const an = Object.keys(anon);
+  return '<p class="m">Juntar ou corrigir nomes não muda o texto dos sonhos: só os gráficos e o mapa passam a contar uma vez. Nada é junto sem a sua confirmação.</p>' + sg +
+    (linhas || '<p class="m">Nada nos sonhos importados.</p>') +
+    (an.length ? '<details class="card"><summary>Sem nome ou desconhecidos (' + an.length + ')</summary><p class="m">Não se juntam entre sonhos e ficam fora do mapa.</p>' + an.map(n => '<p>' + esc(n) + ' <span class="m">· ' + anon[n] + ' vez(es)</span></p>').join('') + '</details>' : '');
+}
+const vPessoas = () => vEntes('p'), vLugares = () => vEntes('l');
+Object.assign(S, {mapa: {on: {p: true, l: false, o: false, t: false}, min: {p: 2, l: 2, o: 2, t: 2}}, mapaMsg: ''});
+const MT = {p: {nome: 'Pessoas', cor: '#2dd4bf'}, l: {nome: 'Lugares', cor: '#a78bfa'}, o: {nome: 'Objetos', cor: '#fb923c'}, t: {nome: 'Tags', cor: '#60a5fa'}};
+function nosDoTipo(x) {
+  if (x === 'p' || x === 'l') return Object.values(entes(x).P).map(o => ({k: x + ':' + o.k, tipo: x, nome: o.nome, n: o.ds.size, ds: o.ds}));
+  const mp = {};
+  base().forEach(d => {
+    const lista = x === 'o' ? ((d.entidades && d.entidades.objetos) || []).map(o => o && o.nome) : (Array.isArray(d.tags) ? d.tags : []);
+    lista.forEach(nm => {
+      const nome = String(nm || '').trim();
+      if (!nome) return;
+      const k = norm(nome);
+      (mp[k] = mp[k] || {nome: x === 't' ? nome.replace(/_/g, ' ') : nome, ds: new Set()}).ds.add(d.id);
+    });
+  });
+  return Object.keys(mp).map(k => ({k: x + ':' + k, tipo: x, nome: mp[k].nome, n: mp[k].ds.size, ds: mp[k].ds}));
+}
+function vMapa2() {
+  const M = S.mapa, tipos = ['p', 'l', 'o', 't'].filter(x => M.on[x]), resumo = {};
+  let nos = [];
+  tipos.forEach(x => { const todos = nosDoTipo(x), f = todos.filter(n => n.n >= M.min[x]); resumo[x] = [f.length, todos.length]; nos = nos.concat(f); });
+  const ar = ligacoes(nos), wide = window.innerWidth >= 900, W = wide ? 900 : 360, H = wide ? 560 : 440;
+  layout(nos, ar, W, H);
+  nos.forEach(n => { const p = S.pos[n.k]; if (p) { n.x = p.fx * W; n.y = p.fy * H; } });
+  const r = n => (9 + 6 * Math.sqrt(n.n)) * (wide ? 1.3 : 1), f1 = v => v.toFixed(1), cor = n => S.pn === n.k ? '#ffffff' : MT[n.tipo].cor;
+  const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="background:#0b1220;border-radius:10px">' +
+    ar.map(e => '<line data-a="' + esc(e.a.k) + '" data-b="' + esc(e.b.k) + '" x1="' + f1(e.a.x) + '" y1="' + f1(e.a.y) + '" x2="' + f1(e.b.x) + '" y2="' + f1(e.b.y) + '" stroke="#8a99b0" stroke-opacity=".45" stroke-width="' + (1 + e.w) + '"/>').join('') +
+    nos.map(n => '<g data-p="no" data-v="' + esc(n.k) + '" style="cursor:pointer"><circle cx="' + f1(n.x) + '" cy="' + f1(n.y) + '" r="' + f1(r(n)) + '" fill="' + cor(n) + '" fill-opacity=".85"/>' +
+      '<text x="' + f1(n.x) + '" y="' + f1(n.y + r(n) + 11) + '" text-anchor="middle" font-size="' + (wide ? 13 : 10) + '" fill="#dbe4f0">' + esc(n.nome) + '</text></g>').join('') + '</svg>';
+  const sel = nos.find(n => n.k === S.pn);
+  const painel = sel ? '<h3 style="margin-top:12px">' + esc(sel.nome) + ' · ' + sel.n + ' sonho(s)</h3>' + lstSonhos(sel.ds) : '<p class="m">Toque numa bolha para ver os sonhos dela.</p>';
+  const chips = '<div class="chips">' + ['p', 'l', 'o', 't'].map(x => '<button class="' + (M.on[x] ? 'on' : '') + '" data-p="tg" data-v="' + x + '">' + MT[x].nome + '</button>').join('') + '</div>';
+  const passos = tipos.map(x => '<div class="card"><span style="color:' + MT[x].cor + '">●</span> <b>' + MT[x].nome + '</b> <span class="m">· mostrando ' + resumo[x][0] + ' de ' + resumo[x][1] + '</span><br><span class="m">aparece em pelo menos</span> ' +
+    '<button class="btn sec" style="width:auto;display:inline-block;margin:4px" data-p="mn" data-v="' + x + '|-1">−</button> <b>' + M.min[x] + '</b> <button class="btn sec" style="width:auto;display:inline-block;margin:4px" data-p="mn" data-v="' + x + '|1">+</button> <span class="m">sonho(s)</span></div>').join('');
+  return (S.mapaMsg ? '<div class="card out">' + esc(S.mapaMsg) + '</div>' : '') + '<p class="m">Escolha o que mostrar. Bolha maior = aparece em mais sonhos. Linha mais grossa = aparecem juntos em mais sonhos. Arraste as bolhas para onde quiser; toque numa para ver os sonhos dela.</p>' + chips + passos + (Object.keys(S.pos).length ? '<button class="btn sec" data-p="reorg">Reorganizar bolhas (soltar o arranjo manual)</button>' : '') +
+    (nos.length ? svg : '<p class="m">Nenhuma bolha com esses mínimos. Baixe o mínimo de algum tipo.</p>') + painel;
+}
+/* ---------- Mapa: arrastar bolhas ---------- */
+Object.assign(S, {pos: {}});
+const DR = {on: null, t: 0, k: null};
+function svgPonto(svg, cx, cy, W, H) {
+  if (svg.getScreenCTM && svg.createSVGPoint) {
+    const m = svg.getScreenCTM();
+    if (m) { const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy; const q = pt.matrixTransform(m.inverse()); return {x: q.x, y: q.y}; }
+  }
+  const r = svg.getBoundingClientRect();
+  return {x: (cx - r.left) * W / (r.width || W), y: (cy - r.top) * H / (r.height || H)};
+}
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest && e.target.closest('svg [data-p="no"]');
+  if (!g || (e.button !== undefined && e.button > 0)) return;
+  const svg = g.ownerSVGElement || g.closest('svg'), vb = (svg.getAttribute('viewBox') || '0 0 360 440').split(' ').map(Number);
+  const c = g.querySelector('circle'), p0 = svgPonto(svg, e.clientX, e.clientY, vb[2], vb[3]);
+  DR.on = {k: g.dataset.v, g, svg, W: vb[2], H: vb[3], x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId, ox: Number(c.getAttribute('cx')) - p0.x, oy: Number(c.getAttribute('cy')) - p0.y};
+  try { g.setPointerCapture(e.pointerId); } catch (er) {}
+});
+document.addEventListener('pointermove', e => {
+  const d = DR.on;
+  if (!d || e.pointerId !== d.id) return;
+  if (!d.moved && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6) return;
+  d.moved = true;
+  const p = svgPonto(d.svg, e.clientX, e.clientY, d.W, d.H), c = d.g.querySelector('circle'), tx = d.g.querySelector('text'), r = Number(c.getAttribute('r'));
+  const x = Math.max(r, Math.min(d.W - r, p.x + d.ox)), y = Math.max(r, Math.min(d.H - r - 14, p.y + d.oy)), fx = x.toFixed(1), fy = y.toFixed(1);
+  c.setAttribute('cx', fx); c.setAttribute('cy', fy); tx.setAttribute('x', fx); tx.setAttribute('y', (y + r + 11).toFixed(1));
+  d.svg.querySelectorAll('line').forEach(l => {
+    if (l.dataset.a === d.k) { l.setAttribute('x1', fx); l.setAttribute('y1', fy); }
+    if (l.dataset.b === d.k) { l.setAttribute('x2', fx); l.setAttribute('y2', fy); }
+  });
+  d.fx = x / d.W; d.fy = y / d.H;
+  if (e.cancelable) e.preventDefault();
+});
+const fimArrasto = e => {
+  const d = DR.on;
+  if (!d || e.pointerId !== d.id) return;
+  DR.on = null;
+  if (d.moved) { S.pos[d.k] = {fx: d.fx, fy: d.fy}; DR.t = Date.now(); DR.k = d.k; }
+};
+document.addEventListener('pointerup', fimArrasto);
+document.addEventListener('pointercancel', fimArrasto);
+document.addEventListener('touchmove', e => { if (DR.on && DR.on.moved && e.cancelable) e.preventDefault(); }, {passive: false});
+document.addEventListener('click', e => {
+  const g = e.target.closest && e.target.closest('svg [data-p="no"]');
+  if (g && g.dataset.v === DR.k && Date.now() - DR.t < 500) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-p]');
+  if (!el) return;
+  const a = el.dataset.p, q = (el.dataset.v || '').split('|'), t = q[0];
+  if (a === 'tg') { const x = q[0], M = S.mapa; if (M.on[x] && Object.keys(M.on).filter(k => M.on[k]).length === 1) S.mapaMsg = 'Deixe pelo menos um tipo ligado.'; else { M.on[x] = !M.on[x]; S.mapaMsg = ''; } }
+  else if (a === 'reorg') S.pos = {};
+  else if (a === 'mn') { const x = q[0], M = S.mapa; M.min[x] = Math.max(1, Math.min(Math.max(1, S.sonhos.length), M.min[x] + Number(q[1]))); }
+  else if (a === 'no') S.pn = S.pn === el.dataset.v ? null : el.dataset.v;
+  else if (a === 'ex') S.ex = S.ex === el.dataset.v ? null : el.dataset.v;
+  else {
+    const P = entes(t).P;
+    if (a === 'juntar') { const y = document.getElementById('jsel').value; if (P[q[1]] && P[y]) { juntar(t, q[1], y, P); await salvarCfg(); S.ex = null; } }
+    else if (a === 'renomear') { const nv = document.getElementById('rnome').value.trim(); if (nv && P[q[1]]) { renomear(t, q[1], nv, P); await salvarCfg(); S.ex = null; } }
+    else if (a === 'sug') { const A = P[q[1]], B = P[q[2]]; if (A && B) { const cur = A.nome.length <= B.nome.length; juntar(t, cur ? q[1] : q[2], cur ? q[2] : q[1], P); await salvarCfg(); } }
+    else if (a === 'nao') { S.cfg[ci(t)].push([q[1], q[2]].sort().join('|')); await salvarCfg(); }
+    else if (a === 'desf1' || a === 'desfT') {
+      const k = q[1];
+      if (t === 'p' && S.cfg.desc[k] && !confirm('Esta pessoa tem descrição única. Desfazer a junção apaga essa descrição (as dos sonhos continuam). Continuar?')) return;
+      if (P[k]) { desfazer(t, k, P, a === 'desf1' ? q[2] : null); await salvarCfg(); }
+    }
+    else if (a === 'descsalvar') { const v = document.getElementById('dtxt').value.trim(); if (v) S.cfg.desc[q[0]] = v; else delete S.cfg.desc[q[0]]; await salvarCfg(); }
+    else if (a === 'descrem') { delete S.cfg.desc[q[0]]; await salvarCfg(); }
+  }
+  render();
+});
+
+/* ---------- Estrutura: ler e editar ---------- */
+const E = {id: null, aba: 'ler', dr: null, rev: '', msg: ''};
+const NOMES = {
+  'id':'Código do sonho (não muda)', 'schema_version':'Versão do CORE que gerou', 'data':'Data do despertar',
+  'tempo.hora_inicio_sono':'Primeiro adormecer do período', 'tempo.hora_desperta':'Hora do despertar', 'tempo.despertares_previos':'Vezes que acordou antes', 'tempo.despertares_minimo':'O número é um mínimo?',
+  'registrado_em':'Quando foi registrado', 'titulo':'Título', 'transcricao_original':'Relato original, com as lacunas resolvidas (travado)', 'narrativa':'Relato lapidado e aprovado (travado)',
+  'entidades.personagens[].nome':'Pessoa: nome', 'entidades.personagens[].papel_na_cena':'Pessoa: o que faz no sonho', 'entidades.personagens[].relacao_vigilia':'Pessoa: quem é na vigília',
+  'entidades.locais[].nome':'Lugar: nome', 'entidades.locais[].tipo':'Lugar: conhecido ou não',
+  'entidades.objetos[].nome':'Objeto: nome', 'entidades.objetos[].papel':'Objeto: o que faz', 'entidades.objetos[].categoria':'Objeto: tipo',
+  'vividez':'Intensidade (1 a 5)', 'emocoes.no_sonho.relato':'Sentimento no sonho (suas palavras)', 'emocoes.no_sonho.polo':'Sentimento no sonho (grupo)',
+  'emocoes.ao_despertar.relato':'Sentimento ao acordar (suas palavras)', 'emocoes.ao_despertar.polo':'Sentimento ao acordar (grupo)',
+  'contexto_vigilia.residuo_diurno.presente':'Fato das últimas 48 horas apareceu?', 'contexto_vigilia.residuo_diurno.detalhes':'Qual fato',
+  'contexto_vigilia.estimulo_externo.presente':'Áudio tocando durante o sono', 'contexto_vigilia.estimulo_externo.incorporado':'O áudio apareceu no sonho?',
+  'contexto_vigilia.estimulo_externo.detalhes':'O que do áudio apareceu', 'contexto_vigilia.notas_livres':'Notas do contexto',
+  'sono.tipo':'Tipo de sono', 'sono.alcool':'Álcool nas últimas horas', 'sono.tecnicas[]':'Técnica usada', 'tags[]':'Tema',
+  'lucidez.ocorreu':'Houve lucidez?', 'lucidez.notas':'Notas sobre a lucidez',
+  'lucidez.gatilhos_perdidos[].categoria_laberge':'Sinal que passou batido: categoria', 'lucidez.gatilhos_perdidos[].descricao':'Sinal que passou batido: o que foi',
+  'notas_sonhador':'Notas do narrador',
+  '_meta.extras.memoria_remota':'Memória antiga', '_meta.extras.audio_min_adormeceu':'Minuto do áudio ao adormecer', '_meta.extras.audio_min_acordou':'Minuto do áudio ao acordar'
+};
+const TRAD = {'entidades.locais[].tipo': L.loc, 'entidades.objetos[].categoria': L.obj, 'emocoes.no_sonho.polo': L.pn, 'emocoes.ao_despertar.polo': L.pd, 'sono.tipo': L.sono, 'sono.tecnicas[]': L.tec, 'lucidez.gatilhos_perdidos[].categoria_laberge': L.lab};
+const chave = p => p.replace(/\[\d+\]/g, '[]');
+function valTxt(p, v) {
+  if (v === null || v === undefined) return '<span class="m">sem dado</span>';
+  if (typeof v === 'boolean') return (v ? 'Sim' : 'Não') + ' <span class="m">(' + v + ')</span>';
+  const m = TRAD[chave(p)];
+  if (m) return esc(lab(m, v)) + ' <span class="m">(' + esc(v) + ')</span>';
+  const t = String(v);
+  return t.length > 160 ? '<details><summary>' + esc(t.slice(0, 120)) + '… (mostrar tudo)</summary><div class="nar">' + esc(t) + '</div></details>' : esc(t);
+}
+const fr = (p, v, nome) => '<div class="fr"><div class="fn">' + esc(nome || NOMES[chave(p)] || '') + '</div><div class="fp">' + esc(p) + '</div><div class="fv">' + valTxt(p, v) + '</div></div>';
+function folhas(o, p, out) {
+  if (Array.isArray(o)) { if (!o.length) out.push(fr(p, '(lista vazia)')); else o.forEach((x, i) => folhas(x, p + '[' + i + ']', out)); }
+  else if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (k !== '_meta') folhas(o[k], p ? p + '.' + k : k, out); });
+  else out.push(fr(p, o));
+}
+function novoDraft(d) {
+  const x = (d._meta && d._meta.extras) || {}, t = d.tempo || {};
+  return {data: d.data || '', hi: t.hora_inicio_sono || '', hd: t.hora_desperta || '', reg: d.registrado_em || '',
+    tags: (d.tags || []).slice(), gat: ((d.lucidez && d.lucidez.gatilhos_perdidos) || []).map(g => Object.assign({}, g)),
+    mem: x.memoria_remota || '', a1: x.audio_min_adormeceu == null ? '' : x.audio_min_adormeceu, a2: x.audio_min_acordou == null ? '' : x.audio_min_acordou, sens: !!(d._meta && d._meta.sensivel)};
+}
+function vLer(d) {
+  const out = []; folhas(d, '', out);
+  const ex = (d._meta && d._meta.extras) || {}, hist = (d._meta && d._meta.historico_edicoes) || [];
+  return (sens(d) ? '<p><span class="tag lu">Sonho sensível</span></p>' : '') + '<p class="m">Cada linha mostra o nome em português, o nome técnico do campo (em cinza) e o valor.</p>' + out.join('') +
+    (Object.keys(ex).length ? '<h3 style="margin-top:12px">Campos extras (fora do CORE)</h3>' + (() => { const o = []; folhas(ex, '_meta.extras', o); return o.join(''); })() : '') +
+    (hist.length ? '<details class="card"><summary>Histórico de edições (' + hist.length + ')</summary>' + hist.map(h => '<p class="m">' + esc(String(h.em).slice(0, 16).replace('T', ' ')) + ' · ' + esc(h.campo) + '</p>').join('') + '</details>' : '');
+}
+function vEditar() {
+  const x = E.dr;
+  const inp = (rot, tipo, campo, val) => '<label class="m">' + rot + '<input type="' + tipo + '" data-ed="' + campo + '" value="' + esc(val) + '"></label>';
+  const gat = x.gat.map((g, i) => '<div class="card"><p>' + esc(g.descricao) + '</p><select data-ed="gcat" data-i="' + i + '">' +
+    Object.keys(L.lab).map(c => '<option value="' + c + '"' + (g.categoria_laberge === c ? ' selected' : '') + '>' + L.lab[c] + '</option>').join('') +
+    '</select><button class="btn bad" data-e="gatdel" data-v="' + i + '">Excluir este sinal (é só enredo)</button></div>').join('') || '<p class="m">Nenhum sinal na lista.</p>';
+  const tg = x.tags.map((t, i) => '<span class="tag">' + esc(t.replace(/_/g, ' ')) + ' <a data-e="tagdel" data-v="' + i + '" style="color:var(--bad);cursor:pointer">✖</a></span>').join('') || '<p class="m">Sem temas.</p>';
+  return '<div class="card"><h3>Datas e horas</h3>' + inp('Data do despertar', 'date', 'data', x.data) + inp('Primeiro adormecer do período', 'time', 'hi', x.hi) +
+    inp('Hora do despertar', 'time', 'hd', x.hd) + inp('Registrado em (data e hora)', 'datetime-local', 'reg', x.reg ? x.reg.replace(' ', 'T') : '') +
+    '<p class="m">O código do sonho (id) não muda.</p></div>' +
+    '<div class="card"><h3>Temas</h3>' + tg + '<input type="text" id="novatag" placeholder="Novo tema" style="margin-top:8px"><button class="btn sec" data-e="tagadd">Adicionar tema</button></div>' +
+    '<div class="card"><h3>Sinais que passaram batido</h3>' + gat + '<p class="m">Forma = aparência estranha · Contexto = quem, onde ou quando impossível · Ação = o que se faz de estranho · Consciência = pensamento ou sensação estranha</p></div>' +
+    '<div class="card"><h3>Memória antiga (além das últimas 48 horas)</h3><textarea rows="3" data-ed="mem">' + esc(x.mem) + '</textarea></div>' +
+    '<div class="card"><h3>Áudio como relógio</h3>' + inp('Minuto do áudio ao adormecer', 'number', 'a1', x.a1) + inp('Minuto do áudio ao acordar', 'number', 'a2', x.a2) + '</div>' +
+    '<div class="card"><h3>Privacidade</h3><label class="m"><input type="checkbox" data-ed="sens"' + (x.sens ? ' checked' : '') + ' style="width:auto;margin-right:8px">Sonho sensível</label><p class="m">Fica borrado na lista, e fora do backup para análise (com os nomes que só existem nele).</p></div>' +
+    '<button class="btn" data-e="revisar">Revisar alterações</button><div id="rev">' + E.rev + '</div>';
+}
+function vEst() {
+  const opts = S.sonhos.map(d => '<option value="' + esc(d.id) + '"' + (d.id === E.id ? ' selected' : '') + '>' + dmy(d.data) + ' · ' + esc(sens(d) ? 'Sonho sensível ' + d.id : (d.titulo || d.id)) + '</option>').join('');
+  let h = '<select id="estsel"><option value="">Escolha um sonho…</option>' + opts + '</select>';
+  if (E.msg) h += '<div class="card out">' + esc(E.msg) + '</div>';
+  const d = S.sonhos.find(x => x.id === E.id);
+  if (!d || !E.dr) return h + '<p class="m">Escolha um sonho para ver como ele está gravado e, se quiser, editar.</p>';
+  const ch = (a, t) => '<button class="' + (E.aba === a ? 'on' : '') + '" data-e="aba" data-v="' + a + '">' + t + '</button>';
+  return h + '<div class="chips">' + ch('ler', 'Ler como está gravado') + ch('editar', 'Editar') + '</div>' + (E.aba === 'editar' ? vEditor(d) : vLer(d));
+}
+function diffs(d) {
+  const x = E.dr, ex = (d._meta && d._meta.extras) || {}, t = d.tempo || {}, o = [];
+  const add = (campo, nome, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) o.push({campo, nome, a, b}); };
+  add('data', 'Data do despertar', d.data || '', x.data);
+  add('tempo.hora_inicio_sono', 'Primeiro adormecer', t.hora_inicio_sono || '', x.hi);
+  add('tempo.hora_desperta', 'Hora do despertar', t.hora_desperta || '', x.hd);
+  add('registrado_em', 'Registrado em', d.registrado_em || '', x.reg);
+  add('tags', 'Temas', d.tags || [], x.tags);
+  add('lucidez.gatilhos_perdidos', 'Sinais que passaram batido', (d.lucidez && d.lucidez.gatilhos_perdidos) || [], x.gat);
+  add('_meta.extras.memoria_remota', 'Memória antiga', ex.memoria_remota || '', x.mem);
+  add('_meta.extras.audio_min_adormeceu', 'Minuto do áudio ao adormecer', ex.audio_min_adormeceu == null ? '' : ex.audio_min_adormeceu, x.a1);
+  add('_meta.extras.audio_min_acordou', 'Minuto do áudio ao acordar', ex.audio_min_acordou == null ? '' : ex.audio_min_acordou, x.a2);
+  add('_meta.sensivel', 'Sonho sensível', !!(d._meta && d._meta.sensivel), x.sens);
+  return o;
+}
+const txtv = v => typeof v === 'boolean' ? (v ? 'Sim' : 'Não') : Array.isArray(v) ? (v.length ? v.map(g => (g && g.descricao !== undefined) ? '(' + lab(L.lab, g.categoria_laberge) + ') ' + g.descricao : g).join(' | ') : '(vazio)') : (v === '' || v == null ? '(vazio)' : String(v));
+async function gravarEdicao(d) {
+  const x = E.dr, o = diffs(d), n = JSON.parse(JSON.stringify(d));
+  n.data = x.data; n.tempo = n.tempo || {};
+  n.tempo.hora_inicio_sono = x.hi || null; n.tempo.hora_desperta = x.hd || null;
+  n.registrado_em = x.reg || null; n.tags = x.tags;
+  n.lucidez = n.lucidez || {}; n.lucidez.gatilhos_perdidos = x.gat;
+  n._meta = n._meta || {}; n._meta.extras = n._meta.extras || {};
+  const ex = n._meta.extras;
+  if (x.mem) ex.memoria_remota = x.mem; else delete ex.memoria_remota;
+  if (x.a1 === '') delete ex.audio_min_adormeceu; else ex.audio_min_adormeceu = Number(x.a1);
+  if (x.a2 === '') delete ex.audio_min_acordou; else ex.audio_min_acordou = Number(x.a2);
+  if (!Object.keys(ex).length) delete n._meta.extras;
+  if (x.sens) n._meta.sensivel = true; else delete n._meta.sensivel;
+  const em = new Date().toISOString();
+  n._meta.historico_edicoes = (n._meta.historico_edicoes || []).concat(o.map(i => ({em, campo: i.campo, antes: i.a, depois: i.b})));
+  await put('sonhos', n);
+  await carregar();
+  E.dr = novoDraft(n); E.rev = ''; E.msg = 'Alterações gravadas (' + o.length + '). Baixe um backup na aba Dados.';
+  render();
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'estsel') return;
+  E.id = e.target.value || null; E.aba = 'ler'; E.rev = ''; E.msg = '';
+  const d = S.sonhos.find(s => s.id === E.id);
+  E.dr = d ? novoDraft(d) : null;
+  render();
+});
+document.addEventListener('input', e => {
+  const t = e.target, c = t.dataset && t.dataset.ed;
+  if (!c || !E.dr) return;
+  const x = E.dr; E.rev = '';
+  const r = document.getElementById('rev'); if (r) r.innerHTML = '';
+  if (c === 'reg') x.reg = t.value ? t.value.replace('T', ' ') : '';
+  else if (c === 'gcat') x.gat[Number(t.dataset.i)].categoria_laberge = t.value;
+  else if (c === 'sens') x.sens = t.checked;
+  else x[c] = t.value;
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-e]');
+  if (!t) return;
+  const a = t.dataset.e, v = t.dataset.v, d = S.sonhos.find(s => s.id === E.id), x = E.dr;
+  if (a === 'aba') { E.aba = v; E.rev = ''; }
+  else if (!d || !x) return;
+  else if (a === 'tagdel') { x.tags.splice(Number(v), 1); E.rev = ''; }
+  else if (a === 'tagadd') {
+    const s = norm(document.getElementById('novatag').value).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    if (s && !x.tags.includes(s)) x.tags.push(s);
+    E.rev = '';
+  }
+  else if (a === 'gatdel') { x.gat.splice(Number(v), 1); E.rev = ''; }
+  else if (a === 'revisar') {
+    const o = diffs(d);
+    E.rev = o.length ? '<div class="card"><h3>Confirme as alterações</h3>' + o.map(i => '<p><b>' + esc(i.nome) + '</b><br><span class="m">antes:</span> ' + esc(txtv(i.a)) + '<br><span class="m">depois:</span> ' + esc(txtv(i.b)) + '</p>').join('') +
+      '<button class="btn" data-e="conf">Confirmar e gravar</button><button class="btn sec" data-e="canc">Cancelar</button></div>' : '<p class="m">Nenhuma alteração para gravar.</p>';
+  }
+  else if (a === 'conf') {
+    if (!x.data) { E.msg = 'A data não pode ficar vazia.'; E.rev = ''; }
+    else { await gravarEdicao(d); return; }
+  }
+  else if (a === 'canc') E.rev = '';
+  render();
+});
+
+/* ---------- Estrutura completa: editor de todos os campos ---------- */
+const TAGSLISTA = ['relacionamento', 'personagens_do_passado', 'familia', 'amizade', 'sexo', 'falecido', 'desentendimento', 'debate', 'lucidez', 'trabalho', 'seguranca', 'construcao', 'arma', 'investigacao', 'politica', 'fuga', 'casa', 'reforma', 'escola', 'viagem', 'saude', 'natal', 'moto', 'tecnologia', 'memoria', 'jogo', 'imobilidade', 'inteligencia_artificial', 'meta_sonho'];
+Object.assign(NOMES, {
+  'contexto_vigilia.residuo_tardio.presente': 'Fato de dias ou semanas atrás apareceu?', 'contexto_vigilia.residuo_tardio.detalhes': 'Qual fato (dias ou semanas atrás)',
+  'lucidez.pre_lucidez': 'Estranhou algo na hora, sem ficar lúcido?', 'entidades.personagens': 'Pessoas', 'entidades.locais': 'Lugares', 'entidades.objetos': 'Objetos',
+  'lucidez.gatilhos_perdidos': 'Sinais que passaram batido', 'tags': 'Temas', 'sono.tecnicas': 'Técnicas usadas', '_meta.sensivel': 'Sonho sensível', '_meta.museu': 'Sonho antigo (memória)'
+});
+const edCl = o => JSON.parse(JSON.stringify(o));
+const edGp = (o, p) => p.split('.').reduce((x, k) => x == null ? undefined : x[k], o);
+function edSp(o, p, v) {
+  const ks = p.split('.'); let x = o;
+  for (let i = 0; i < ks.length - 1; i++) { if (x[ks[i]] == null || typeof x[ks[i]] !== 'object') x[ks[i]] = {}; x = x[ks[i]]; }
+  if (v === undefined) delete x[ks[ks.length - 1]]; else x[ks[ks.length - 1]] = v;
+}
+const VIV = {1: '1', 2: '2', 3: '3', 4: '4', 5: '5'};
+const SEC = [
+  {id: 'quando', nome: 'Quando', c: [['data', 'date', 'Data do despertar'], ['tempo.hora_inicio_sono', 'time', 'Primeiro adormecer do período'], ['tempo.hora_desperta', 'time', 'Hora do despertar'],
+    ['tempo.despertares_previos', 'num', 'Vezes que acordou antes'], ['tempo.despertares_minimo', 'tri', 'O número é um mínimo?'], ['registrado_em', 'dt', 'Quando foi registrado']]},
+  {id: 'pessoas', nome: 'Pessoas', l: {p: 'entidades.personagens', c: [['nome', 'text', 'Nome'], ['papel_na_cena', 'text', 'O que faz no sonho'], ['relacao_vigilia', 'text', 'Quem é na vigília']]}},
+  {id: 'lugares', nome: 'Lugares', l: {p: 'entidades.locais', c: [['nome', 'text', 'Nome'], ['tipo', 'sel', 'Conhecido ou não', L.loc]]}},
+  {id: 'objetos', nome: 'Objetos', l: {p: 'entidades.objetos', c: [['nome', 'text', 'Nome'], ['papel', 'text', 'O que faz'], ['categoria', 'sel', 'Tipo', L.obj]]}},
+  {id: 'sentimentos', nome: 'Sentimentos', c: [['vividez', 'sel', 'Intensidade (1 a 5)', VIV], ['emocoes.no_sonho.relato', 'text', 'No sonho (suas palavras)'], ['emocoes.no_sonho.polo', 'sel', 'No sonho (grupo)', L.pn],
+    ['emocoes.ao_despertar.relato', 'text', 'Ao acordar (suas palavras)'], ['emocoes.ao_despertar.polo', 'sel', 'Ao acordar (grupo)', L.pd]]},
+  {id: 'vigilia', nome: 'Vigília', c: [['contexto_vigilia.residuo_diurno.presente', 'tri', 'Fato das últimas 48 horas apareceu?'], ['contexto_vigilia.residuo_diurno.detalhes', 'area', 'Qual fato'],
+    ['contexto_vigilia.residuo_tardio.presente', 'tri', 'Fato de dias ou semanas atrás apareceu?'], ['contexto_vigilia.residuo_tardio.detalhes', 'area', 'Qual fato'],
+    ['contexto_vigilia.estimulo_externo.presente', 'tri', 'Áudio tocando durante o sono'], ['contexto_vigilia.estimulo_externo.incorporado', 'tri', 'O áudio apareceu no sonho?'],
+    ['contexto_vigilia.estimulo_externo.detalhes', 'area', 'O que do áudio apareceu'], ['contexto_vigilia.notas_livres', 'area', 'Notas do contexto']], migrar: true},
+  {id: 'sono', nome: 'Sono', c: [['sono.tipo', 'sel', 'Tipo de sono', L.sono], ['sono.alcool', 'tri', 'Álcool nas últimas horas'], ['sono.tecnicas', 'multi', 'Técnicas usadas', L.tec]]},
+  {id: 'lucidez', nome: 'Lucidez', c: [['lucidez.ocorreu', 'tri', 'Houve lucidez?'], ['lucidez.pre_lucidez', 'tri', 'Estranhou algo na hora, sem ficar lúcido?'], ['lucidez.notas', 'area', 'Notas sobre a lucidez']],
+    l: {p: 'lucidez.gatilhos_perdidos', c: [['categoria_laberge', 'sel', 'Categoria', L.lab], ['descricao', 'area', 'O que foi']]}},
+  {id: 'temas', nome: 'Temas', tags: true},
+  {id: 'notas', nome: 'Notas e marcas', c: [['titulo', 'text', 'Título'], ['notas_sonhador', 'area', 'Notas do narrador'], ['notas_fora_narrativa', 'area', 'Texto retirado da narrativa (guardado pelo CORE)'], ['narrativa', 'lock', 'Relato lapidado (travado)'], ['transcricao_original', 'lock', 'Relato original (travado)'],
+    ['_meta.extras.memoria_remota', 'area', 'Memória antiga (campo provisório)'], ['_meta.extras.audio_min_adormeceu', 'num', 'Minuto do áudio ao adormecer'], ['_meta.extras.audio_min_acordou', 'num', 'Minuto do áudio ao acordar'],
+    ['_meta.sensivel', 'chk', 'Sonho sensível (fora do backup para análise)'], ['_meta.museu', 'chk', 'Sonho antigo (fica fora das contas por padrão)']]}
+];
+function edCampo(x, p, tipo, rot, op) {
+  const v = edGp(x, p), lb = '<label class="m">' + esc(rot) + ' <span class="fp">' + esc(p) + '</span></label>', at = 'data-f="' + esc(p) + '" data-k="' + tipo + '"';
+  if (tipo === 'tri') return lb + '<select ' + at + '>' + [['', 'Sem dado'], ['true', 'Sim'], ['false', 'Não']].map(o => '<option value="' + o[0] + '"' + (String(v == null ? '' : v) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>';
+  if (tipo === 'sel') return lb + '<select ' + at + '><option value="">Sem dado</option>' + Object.keys(op).map(k => '<option value="' + k + '"' + (String(v) === k ? ' selected' : '') + '>' + esc(op[k]) + '</option>').join('') + '</select>';
+  if (tipo === 'multi') return lb + Object.keys(op).map(k => '<label class="m" style="display:block"><input type="checkbox" data-f="' + esc(p) + '" data-k="multi" data-o="' + k + '"' + ((v || []).includes(k) ? ' checked' : '') + ' style="width:auto;margin-right:8px">' + esc(op[k]) + '</label>').join('');
+  if (tipo === 'chk') return '<label class="m" style="display:block;margin-top:8px"><input type="checkbox" ' + at + (v ? ' checked' : '') + ' style="width:auto;margin-right:8px">' + esc(rot) + ' <span class="fp">' + esc(p) + '</span></label>';
+  if (tipo === 'lock') return lb + (E.unl.has(p) ? '<textarea rows="6" data-f="' + esc(p) + '" data-k="area">' + esc(v) + '</textarea>' :
+    '<textarea rows="4" readonly style="opacity:.6">' + esc(v) + '</textarea><button class="btn sec" data-x="unl" data-v="' + esc(p) + '">Desbloquear para editar</button>');
+  if (tipo === 'area') return lb + '<textarea rows="3" ' + at + '>' + esc(v) + '</textarea>';
+  const it = {date: 'date', time: 'time', num: 'number', dt: 'datetime-local', text: 'text'}[tipo];
+  return lb + '<input type="' + it + '" ' + at + ' value="' + esc(tipo === 'dt' && v ? String(v).replace(' ', 'T') : (v == null ? '' : v)) + '">';
+}
+function edLista(x, l) {
+  const arr = edGp(x, l.p) || [];
+  return '<h3 style="margin-top:10px">' + esc(NOMES[l.p] || l.p) + ' <span class="fp">' + esc(l.p) + '</span></h3>' +
+    arr.map((_, i) => '<div class="card">' + l.c.map(c => edCampo(x, l.p + '.' + i + '.' + c[0], c[1], c[2], c[3])).join('') +
+      '<button class="btn bad" data-x="del" data-v="' + l.p + '|' + i + '">Apagar este item</button></div>').join('') +
+    (arr.length ? '' : '<p class="m">Nenhum item.</p>') + '<button class="btn sec" data-x="add" data-v="' + l.p + '">+ Adicionar</button>';
+}
+function edTags(x) {
+  const t = x.tags || [], fora = t.filter(k => !TAGSLISTA.includes(k));
+  return '<p class="m">Escolha da lista padrão. Uma tag fora dela entra só neste sonho, como candidata.</p><div class="chips">' +
+    TAGSLISTA.map(k => '<button class="' + (t.includes(k) ? 'on' : '') + '" data-x="tag" data-v="' + k + '">' + k.replace(/_/g, ' ') + '</button>').join('') + '</div>' +
+    (fora.length ? '<p class="m">Fora da lista (candidatas): ' + fora.map(k => esc(k) + ' <a data-x="tag" data-v="' + esc(k) + '" style="color:var(--bad);cursor:pointer">tirar</a>').join(' · ') + '</p>' : '') +
+    '<input type="text" id="novatag2" placeholder="Nova tag fora da lista" style="margin-top:8px"><button class="btn sec" data-x="tagnova">Adicionar tag</button>' +
+    (t.length < 2 || t.length > 4 ? '<p class="m">O CORE prevê de 2 a 4 tags (agora: ' + t.length + ').</p>' : '');
+}
+function vEditor(d) {
+  if (!E.dd || E.ddId !== d.id) { E.dd = edCl(d); E.ddId = d.id; E.unl = new Set(); E.rev = ''; E.sec = E.sec || 'quando'; }
+  const x = E.dd, s = SEC.find(z => z.id === E.sec) || SEC[0];
+  const nav = SEC.map(z => '<button class="' + (z.id === s.id ? 'on' : '') + '" data-x="sec" data-v="' + z.id + '">' + z.nome + '</button>').join('');
+  const mem = edGp(x, '_meta.extras.memoria_remota');
+  return '<div class="chips">' + nav + '</div><div class="card"><h3>' + s.nome + '</h3>' + (s.c || []).map(c => edCampo(x, c[0], c[1], c[2], c[3])).join('') +
+    (s.migrar && mem ? '<button class="btn sec" data-x="migrar">Mover a memória antiga para "dias ou semanas atrás"</button>' : '') +
+    (s.l ? edLista(x, s.l) : '') + (s.tags ? edTags(x) : '') + '</div>' +
+    '<button class="btn" data-x="revisar">Revisar alterações</button><div id="rev">' + E.rev + '</div>';
+}
+function edAplan(o, p, out) {
+  if (Array.isArray(o)) { if (!o.length) out[p] = '[]'; o.forEach((y, i) => edAplan(y, p + '.' + i, out)); }
+  else if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (k !== 'historico_edicoes' && k !== 'historico') edAplan(o[k], p ? p + '.' + k : k, out); });
+  else out[p] = o;
+  return out;
+}
+const ED_GRP = /^(entidades\.(personagens|locais|objetos)|tags|lucidez\.gatilhos_perdidos|sono\.tecnicas)(\.|$)/;
+function edDifs(d0, dd) {
+  const a = edAplan(d0, '', {}), b = edAplan(dd, '', {}), g = {}, nn = v => v === undefined ? null : v;
+  Object.keys(Object.assign({}, a, b)).forEach(p => { if (JSON.stringify(nn(a[p])) !== JSON.stringify(nn(b[p]))) { const m = p.match(ED_GRP); g[m ? m[1] : p] = true; } });
+  return Object.keys(g).map(k => ({campo: k, a: edGp(d0, k), b: edGp(dd, k)}));
+}
+const edRes = v => v == null || v === '' ? '(vazio)' : typeof v === 'boolean' ? (v ? 'Sim' : 'Não') : Array.isArray(v) ? (v.length ? v.map(edRes).join(' | ') : '(vazio)') :
+  typeof v === 'object' ? (Object.keys(v).map(k => edRes(v[k])).filter(s => s !== '(vazio)').join(' · ') || '(vazio)') : String(v);
+async function edGravar(d) {
+  const x = edCl(E.dd), o = edDifs(d, x);
+  const erro = !x.data ? 'A data não pode ficar vazia.' :
+    ['entidades.personagens', 'entidades.locais', 'entidades.objetos'].some(l => (edGp(x, l) || []).some(i => !i.nome)) ? 'Todo item de pessoas, lugares e objetos precisa de nome.' :
+    (edGp(x, 'lucidez.gatilhos_perdidos') || []).some(i => !i.descricao) ? 'Todo sinal precisa de descrição (ou apague o item).' : '';
+  if (erro) { E.msg = erro; E.rev = ''; render(); return; }
+  const em = new Date().toISOString();
+  x._meta = x._meta || {};
+  x._meta.historico_edicoes = ((d._meta && d._meta.historico_edicoes) || []).concat(o.map(i => ({em, campo: i.campo, antes: i.a === undefined ? null : i.a, depois: i.b === undefined ? null : i.b})));
+  if (x._meta.extras && !Object.keys(x._meta.extras).length) delete x._meta.extras;
+  await put('sonhos', x);
+  await carregar();
+  E.ddId = null; E.rev = ''; E.msg = 'Alterações gravadas (' + o.length + '). Baixe um backup na aba Dados.';
+  render();
+}
+document.addEventListener('input', e => {
+  const t = e.target, p = t.dataset && t.dataset.f;
+  if (!p || !E.dd) return;
+  const k = t.dataset.k; E.rev = '';
+  const r = document.getElementById('rev'); if (r) r.innerHTML = '';
+  let v;
+  if (k === 'chk') v = t.checked ? true : undefined;
+  else if (k === 'multi') { const cur = (edGp(E.dd, p) || []).slice(), i = cur.indexOf(t.dataset.o); if (t.checked && i < 0) cur.push(t.dataset.o); if (!t.checked && i >= 0) cur.splice(i, 1); v = cur; }
+  else if (k === 'tri') v = t.value === '' ? null : t.value === 'true';
+  else if (k === 'num') v = t.value === '' ? null : Number(t.value);
+  else if (k === 'dt') v = t.value ? t.value.replace('T', ' ') : null;
+  else v = t.value === '' ? null : t.value;
+  if (p === 'vividez' && v != null) v = Number(v);
+  if (p.indexOf('_meta') === 0 && (v === null || v === false)) v = undefined;
+  edSp(E.dd, p, v);
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-x]');
+  if (!t) return;
+  const a = t.dataset.x, v = t.dataset.v, d = S.sonhos.find(s => s.id === E.id), x = E.dd;
+  if (a === 'sec') { E.sec = v; E.rev = ''; }
+  else if (!d || !x) return;
+  else if (a === 'unl') E.unl.add(v);
+  else if (a === 'tag') { const c = (x.tags || []).slice(), i = c.indexOf(v); if (i >= 0) c.splice(i, 1); else c.push(v); x.tags = c; E.rev = ''; }
+  else if (a === 'tagnova') { const s = norm(document.getElementById('novatag2').value).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); if (s && !(x.tags || []).includes(s)) x.tags = (x.tags || []).concat([s]); E.rev = ''; }
+  else if (a === 'add') {
+    const l = SEC.map(z => z.l).filter(Boolean).find(z => z.p === v), n = {}; l.c.forEach(c => { n[c[0]] = null; });
+    edSp(x, v, (edGp(x, v) || []).concat([n])); E.rev = '';
+  }
+  else if (a === 'del') { const q = v.split('|'), c = (edGp(x, q[0]) || []).slice(); c.splice(Number(q[1]), 1); edSp(x, q[0], c); E.rev = ''; }
+  else if (a === 'migrar') {
+    const m = edGp(x, '_meta.extras.memoria_remota'), cur = edGp(x, 'contexto_vigilia.residuo_tardio.detalhes');
+    edSp(x, 'contexto_vigilia.residuo_tardio.presente', true); edSp(x, 'contexto_vigilia.residuo_tardio.detalhes', cur ? cur + ' | ' + m : m); edSp(x, '_meta.extras.memoria_remota', undefined); E.rev = '';
+  }
+  else if (a === 'revisar') {
+    const o = edDifs(d, x);
+    E.rev = o.length ? '<div class="card"><h3>Confirme as alterações</h3>' + o.map(i => '<p><b>' + esc(NOMES[chave(i.campo)] || NOMES[i.campo] || i.campo) + '</b> <span class="fp">' + esc(i.campo) + '</span><br><span class="m">antes:</span> ' + esc(edRes(i.a)) + '<br><span class="m">depois:</span> ' + esc(edRes(i.b)) + '</p>').join('') +
+      '<button class="btn" data-x="conf">Confirmar e gravar</button><button class="btn sec" data-x="canc">Cancelar</button></div>' : '<p class="m">Nenhuma alteração para gravar.</p>';
+  }
+  else if (a === 'conf') { await edGravar(d); return; }
+  else if (a === 'canc') E.rev = '';
+  render();
+});
+
+/* ---------- Registro: Lucidez ---------- */
+const LU = {id: null, dd: null, d0: null, rev: '', msg: '', q: ''};
+const LUN = {2: 'Insight passivo: sabe que sonha, sem controle', 3: 'Agência motora: controla as próprias ações', 4: 'Controle executivo: memórias da vigília, metas reais, manipula o cenário'};
+const LUE = {foco: 'Foco', maos: 'Mãos', corpo: 'Corpo', outra: 'Outra'};
+const LUCAMPOS = ['nivel', 'gatilho_eficaz', 'rc_corrente', 'rc_corrente_resultado', 'rc_outros', 'fenomenos', 'estabilizacao', 'desfecho', 'memoria_nitida'];
+const LUNOME = {nivel: 'Nível de lucidez', gatilho_eficaz: 'Gatilho que funcionou', rc_corrente: 'Fez o teste da corrente?', rc_corrente_resultado: 'Resultado do teste da corrente', rc_outros: 'Outros testes de realidade',
+  fenomenos: 'Fenômenos cognitivos (saber implícito, falsa memória)', estabilizacao: 'Técnicas de estabilização', desfecho: 'Como o sonho terminou', memoria_nitida: 'A memória ficou mais nítida depois da lucidez?'};
+const LUBLOQ = ['nivel', 'gatilho_eficaz', 'estabilizacao', 'desfecho', 'memoria_nitida'];
+LUCAMPOS.forEach(k => { NOMES['_meta.extras.lucidez_detalhe.' + k] = LUNOME[k]; });
+NOMES['_meta.extras.lucidez_detalhe.estabilizacao[]'] = 'Técnica de estabilização';
+Object.assign(TRAD, {'_meta.extras.lucidez_detalhe.nivel': LUN, '_meta.extras.lucidez_detalhe.estabilizacao[]': LUE});
+const detalhe = d => (d._meta && d._meta.extras && d._meta.extras.lucidez_detalhe) || {};
+const temDet = d => Object.keys(detalhe(d)).length > 0;
+const luGrupo = d => lucido(d) ? (temDet(d) ? 1 : 0) : 2;
+function luItens() {
+  const q = norm(LU.q);
+  const lst = S.sonhos.filter(d => !q || norm(dmy(d.data) + ' ' + d.data + ' ' + d.id + ' ' + (oculto(d) ? '' : (d.titulo || ''))).includes(q)).sort((a, b) => luGrupo(a) - luGrupo(b) || b.id.localeCompare(a.id));
+  const tag = d => ['<span class="tag lu">Pendente</span>', '<span class="tag">Preenchido</span>', '<span class="tag">Sem lucidez</span>'][luGrupo(d)];
+  return lst.length ? lst.map(d => '<div class="card item" data-l="abrir" data-v="' + esc(d.id) + '"><div><div class="t">' + dmy(d.data) + ' · ' + esc(oculto(d) ? 'Sonho sensível' : (d.titulo || d.id)) + '</div><div class="m">' + esc(d.id) + '</div>' + tag(d) + '</div></div>').join('') : '<p class="m">Nenhum sonho encontrado.</p>';
+}
+function vLucidez() {
+  const d = LU.id && S.sonhos.find(x => x.id === LU.id);
+  if (d) return vLuForm(d);
+  const pend = S.sonhos.filter(x => luGrupo(x) === 0).length;
+  return (LU.msg ? '<div class="card out">' + esc(LU.msg) + '</div>' : '') + '<input type="search" id="luq" placeholder="Buscar por data, código ou título" value="' + esc(LU.q) + '">' +
+    '<p class="m">' + pend + ' pendente(s) (com lucidez e sem detalhe). Pendentes primeiro, depois os preenchidos e os demais.</p><div id="lures">' + luItens() + '</div>';
+}
+function vLuForm(d) {
+  if (!LU.dd) { LU.dd = edCl(detalhe(d)); LU.d0 = edCl(detalhe(d)); }
+  const x = LU.dd, sl = !lucido(d), lu = d.lucidez || {};
+  const env = (k, h) => sl && LUBLOQ.includes(k) ? '<div class="bloq">' + h + '</div>' : h, dis = k => sl && LUBLOQ.includes(k) ? ' disabled' : '';
+  const lb = k => '<label class="m">' + esc(LUNOME[k]) + '</label>';
+  const tri = k => env(k, lb(k) + '<select data-lf="' + k + '" data-lt="tri"' + dis(k) + '>' + [['', 'Sem dado'], ['true', 'Sim'], ['false', 'Não']].map(o => '<option value="' + o[0] + '"' + (String(x[k] == null ? '' : x[k]) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>');
+  const area = k => env(k, lb(k) + '<textarea rows="3" data-lf="' + k + '" data-lt="area"' + dis(k) + '>' + esc(x[k] || '') + '</textarea>');
+  const nivel = env('nivel', lb('nivel') + '<select data-lf="nivel" data-lt="nivel"' + dis('nivel') + '><option value="">Sem dado</option>' + Object.keys(LUN).map(n => '<option value="' + n + '"' + (String(x.nivel) === n ? ' selected' : '') + '>' + n + ' — ' + esc(LUN[n]) + '</option>').join('') + '</select>');
+  const est = env('estabilizacao', lb('estabilizacao') + Object.keys(LUE).map(k => '<label class="m" style="display:block"><input type="checkbox" data-lf="estabilizacao" data-lt="multi" data-o="' + k + '"' + ((x.estabilizacao || []).includes(k) ? ' checked' : '') + dis('estabilizacao') + ' style="width:auto;margin-right:8px">' + LUE[k] + '</label>').join(''));
+  const gat = (Array.isArray(lu.gatilhos_perdidos) ? lu.gatilhos_perdidos : []).map(g => '<p><span class="tag">' + lab(L.lab, g.categoria_laberge) + '</span> ' + esc(g.descricao) + '</p>').join('');
+  return '<button class="btn sec" data-l="voltar">← Voltar à lista</button><h2>' + esc(oculto(d) ? 'Sonho sensível' : (d.titulo || d.id)) + '</h2><p class="m">' + dmy(d.data) + ' · ' + esc(d.id) + '</p>' +
+    (sl ? '<div class="card"><p>Este sonho está como sem lucidez. Os campos de lucidez ficam bloqueados; o teste de realidade e os fenômenos cognitivos continuam ativos.</p><button class="btn sec" data-l="est" data-v="' + esc(d.id) + '">Corrigir na Estrutura</button></div>' : '') +
+    (gat ? '<div class="card"><h3>Sinais propostos pelo CORE (só leitura)</h3>' + gat + '</div>' : '') +
+    (lu.notas ? '<div class="card"><h3>Notas sobre a lucidez, do CORE (editar na Estrutura)</h3><div class="nar">' + esc(lu.notas) + '</div></div>' : '') +
+    '<div class="card"><h3>Lucidez</h3>' + nivel + area('gatilho_eficaz') + est + area('desfecho') + tri('memoria_nitida') + '</div>' +
+    '<div class="card"><h3>Teste de realidade</h3>' + tri('rc_corrente') + area('rc_corrente_resultado') + area('rc_outros') + '</div>' +
+    '<div class="card"><h3>Fenômenos cognitivos</h3>' + area('fenomenos') + '</div>' +
+    '<button class="btn" data-l="revisar">Revisar alterações</button><div id="lurev">' + LU.rev + '</div>';
+}
+function luDifs() {
+  const a = LU.d0 || {}, b = LU.dd || {}, nn = v => v === undefined ? null : v;
+  return LUCAMPOS.filter(k => JSON.stringify(nn(a[k])) !== JSON.stringify(nn(b[k]))).map(k => ({campo: '_meta.extras.lucidez_detalhe.' + k, k, a: a[k], b: b[k]}));
+}
+const luRes = (k, v) => v == null || v === '' ? '(vazio)' : k === 'nivel' ? v + ' — ' + LUN[v] : typeof v === 'boolean' ? (v ? 'Sim' : 'Não') : Array.isArray(v) ? (v.length ? v.map(z => LUE[z] || z).join(', ') : '(vazio)') : String(v);
+async function luGravar(d) {
+  const x = edCl(d), nd = edCl(LU.dd), o = luDifs(), em = new Date().toISOString();
+  x._meta = x._meta || {}; x._meta.extras = x._meta.extras || {};
+  if (Object.keys(nd).length) x._meta.extras.lucidez_detalhe = nd; else delete x._meta.extras.lucidez_detalhe;
+  if (!Object.keys(x._meta.extras).length) delete x._meta.extras;
+  x._meta.historico_edicoes = (x._meta.historico_edicoes || []).concat(o.map(i => ({em, campo: i.campo, antes: i.a === undefined ? null : i.a, depois: i.b === undefined ? null : i.b})));
+  await put('sonhos', x);
+  await carregar();
+  LU.dd = null; LU.d0 = null; LU.rev = ''; LU.id = null; LU.msg = 'Detalhe de lucidez gravado (' + o.length + ' mudança(s)). Baixe um backup na aba Dados.';
+  render();
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'luq') { LU.q = t.value; const r = document.getElementById('lures'); if (r) r.innerHTML = luItens(); return; }
+  const k = t.dataset && t.dataset.lf;
+  if (!k || !LU.dd) return;
+  LU.rev = ''; const rv = document.getElementById('lurev'); if (rv) rv.innerHTML = '';
+  const tp = t.dataset.lt, x = LU.dd;
+  if (tp === 'multi') { const c = (x[k] || []).slice(), i = c.indexOf(t.dataset.o); if (t.checked && i < 0) c.push(t.dataset.o); if (!t.checked && i >= 0) c.splice(i, 1); if (c.length) x[k] = c; else delete x[k]; }
+  else if (tp === 'tri') { if (t.value === '') delete x[k]; else x[k] = t.value === 'true'; }
+  else if (tp === 'nivel') { if (t.value === '') delete x[k]; else x[k] = Number(t.value); }
+  else { if (String(t.value).trim() === '') delete x[k]; else x[k] = t.value; }
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-l]');
+  if (!t) return;
+  const a = t.dataset.l, v = t.dataset.v, d = S.sonhos.find(s => s.id === (v || LU.id));
+  if (a === 'abrir') { LU.id = v; LU.dd = null; LU.rev = ''; LU.msg = ''; window.scrollTo(0, 0); }
+  else if (a === 'voltar') { LU.id = null; LU.dd = null; LU.rev = ''; }
+  else if (a === 'est') { if (!d) return; S.v = 'est'; E.id = d.id; E.aba = 'editar'; E.sec = 'lucidez'; E.ddId = null; E.dr = novoDraft(d); E.rev = ''; E.msg = ''; window.scrollTo(0, 0); }
+  else if (!d || !LU.dd) return;
+  else if (a === 'revisar') {
+    const o = luDifs();
+    LU.rev = o.length ? '<div class="card"><h3>Confirme as alterações</h3>' + o.map(i => '<p><b>' + esc(LUNOME[i.k]) + '</b> <span class="fp">' + esc(i.campo) + '</span><br><span class="m">antes:</span> ' + esc(luRes(i.k, i.a)) + '<br><span class="m">depois:</span> ' + esc(luRes(i.k, i.b)) + '</p>').join('') +
+      '<button class="btn" data-l="conf">Confirmar e gravar</button><button class="btn sec" data-l="canc">Cancelar</button></div>' : '<p class="m">Nenhuma alteração para gravar.</p>';
+  }
+  else if (a === 'conf') { await luGravar(d); return; }
+  else if (a === 'canc') LU.rev = '';
+  render();
+});
+
+/* ---------- Importar backup e lotes ---------- */
+async function mergeAliases(al) {
+  const c = S.cfg;
+  Object.keys(al.mapa || {}).forEach(k => { if (!(k in c.mapa)) c.mapa[k] = al.mapa[k]; });
+  Object.keys(al.mapaL || {}).forEach(k => { if (!(k in c.mapaL)) c.mapaL[k] = al.mapaL[k]; });
+  (al.ignorar || []).forEach(x => { if (!c.ignorar.includes(x)) c.ignorar.push(x); });
+  (al.ignorarL || []).forEach(x => { if (!c.ignorarL.includes(x)) c.ignorarL.push(x); });
+  Object.keys(al.desc || {}).forEach(k => { if (!(k in c.desc)) c.desc[k] = al.desc[k]; });
+  await put('config', c);
+}
+
+/* ---------- Registro: Eventos de transição ---------- */
+const CON = {wild: 'WILD (entrou direto na lucidez)', falha_transicao: 'Falha de transição', transicao_nao_lucida: 'Transição não lúcida'};
+const AFE = {medo: 'Medo', neutro: 'Neutro', curiosidade: 'Curiosidade'};
+const FEN = {visual: 'Visual', auditivo: 'Auditivo', somatossensorial: 'Somatossensorial'};
+const EVT = {
+  PAR: {nome: 'Paralisia do sono', c: [['momento', 'sel', 'Momento', {hipnagogica: 'Hipnagógica (ao adormecer)', hipnopompica: 'Hipnopômpica (ao acordar)', intra_sonho: 'Intra-sonho (dentro do sonho)'}],
+    ['afeto', 'sel', 'Resposta afetiva', {luta_fuga: 'Luta ou fuga', observador_neutro: 'Observador neutro', atonia_pura: 'Atonia pura'}],
+    ['fenomenos', 'multi', 'Fenômenos', Object.assign({}, FEN, {atonia_isolada: 'Atonia isolada'})], ['conexao', 'sel', 'Conexão com a lucidez', CON], ['tecnica_saida', 'area', 'Técnica de saída']]},
+  FD: {nome: 'Falso despertar', c: [['tipo_fd', 'sel', 'Tipo', {simples: 'Simples', loop: 'Loop (vários seguidos)'}], ['repeticoes', 'num', 'Número de repetições (só se for loop)'],
+    ['reality_check', 'tri', 'Fez teste de realidade?'], ['conexao', 'sel', 'Conexão com a lucidez', CON], ['afeto', 'sel', 'Resposta afetiva', AFE]]},
+  SC: {nome: 'Semi-consciência', c: [['tipo_sc', 'sel', 'Tipo', {reentrada_espontanea: 'Reentrada espontânea', transicao_inconsciente: 'Transição inconsciente'}],
+    ['continuidade', 'tri', 'Houve continuidade narrativa?'], ['reality_check', 'tri', 'Fez teste de realidade?'], ['acao_motora', 'tri', 'Houve ação motora real?']]},
+  AUT: {nome: 'Automatismo', c: [['nivel', 'sel', 'Nível de ação', {parcial: 'Parcial', complexa: 'Complexa'}], ['alucinacao', 'multi', 'Natureza da alucinação', Object.assign({}, FEN, {nenhuma: 'Nenhuma'})],
+    ['desfecho', 'area', 'Desfecho'], ['afeto', 'sel', 'Resposta afetiva', AFE]]}
+};
+const EVID = /^EV-(PAR|FD|SC|AUT)-\d{8}(-\d{4})?-[a-z0-9]{5}$/;
+const EV = {id: null, novo: false, dd: null, d0: null, aba: 'eventos', filtro: 'todos', apag: false, rev: '', msg: ''};
+Object.assign(S, {ev: []});
+const evAchar = id => S.ev.find(e => e.id === id);
+const evNome = e => (EVT[e.tipo] ? EVT[e.tipo].nome : e.tipo) + ' (' + e.tipo + ')';
+const evQuando = e => dmy(e.data) + (e.hora ? ' ' + e.hora : '');
+function evSonhoTxt(e) {
+  if (!e.sonho) return 'sem sonho ligado';
+  const d = S.sonhos.find(x => x.id === e.sonho);
+  return d ? dmy(d.data) + ' · ' + (oculto(d) ? 'Sonho sensível' : (d.titulo || d.id)) : 'sonho ainda não importado (' + e.sonho + ')';
+}
+function evNovoId(tipo, data, hora) {
+  let id;
+  do { id = 'EV-' + tipo + '-' + data.replace(/-/g, '') + (hora ? '-' + hora.replace(':', '') : '') + '-' + Math.random().toString(36).slice(2, 7).padEnd(5, '0'); } while (evAchar(id));
+  return id;
+}
+function evCiclo(id, alvo) {
+  let x = alvo, n = 0;
+  while (x && n++ < 200) { if (x === id) return true; const e = evAchar(x); x = e && e.depois_de; }
+  return false;
+}
+const evDoSonho = id => S.ev.filter(e => e.sonho === id && !(e._meta && e._meta.apagado));
+function evMarcaEventos(d, valor) {
+  const x = edCl(d); x._meta = x._meta || {}; x._meta.extras = x._meta.extras || {};
+  const antes = x._meta.extras.eventos_confirmados === undefined ? null : x._meta.extras.eventos_confirmados;
+  if (antes === valor) return null;
+  if (valor === null) delete x._meta.extras.eventos_confirmados; else x._meta.extras.eventos_confirmados = valor;
+  if (!Object.keys(x._meta.extras).length) delete x._meta.extras;
+  x._meta.historico_edicoes = (x._meta.historico_edicoes || []).concat([{em: new Date().toISOString(), campo: '_meta.extras.eventos_confirmados', antes, depois: valor}]);
+  return x;
+}
+function evItem(e) {
+  const apag = e._meta && e._meta.apagado;
+  return '<div class="card item" data-ev="abrir" data-v="' + esc(e.id) + '"><div><div class="t">' + esc(evNome(e)) + (apag ? ' <span class="tag">apagado</span>' : '') + '</div>' +
+    '<div class="m">' + esc(evQuando(e)) + ' · ' + esc(evSonhoTxt(e)) + '</div>' + (e.depois_de ? '<div class="m">depois de ' + esc(e.depois_de) + '</div>' : '') +
+    '<div class="fp">' + esc(e.id) + '</div></div></div>';
+}
+function vEventos() {
+  if (EV.dd) return vEvForm();
+  const ch = (a, t) => '<button class="' + (EV.aba === a ? 'on' : '') + '" data-ev="aba" data-v="' + a + '">' + t + '</button>';
+  let h = (EV.msg ? '<div class="card out">' + esc(EV.msg) + '</div>' : '') + '<div class="chips">' + ch('eventos', 'Eventos') + ch('sonhos', 'Por sonho') + '</div>';
+  if (EV.aba === 'sonhos') {
+    const st = d => evDoSonho(d.id).length ? 1 : (d._meta && d._meta.extras && d._meta.extras.eventos_confirmados === 'nenhum') ? 2 : 0;
+    const rot = ['Não registrado', null, 'Nenhum evento (confirmado)'];
+    return h + '<p class="m">Dia sem registro de eventos fica como "não registrado", e não como "não houve".</p>' + S.sonhos.slice().sort((a, b) => st(a) - st(b) || b.id.localeCompare(a.id)).map(d => {
+      const n = evDoSonho(d.id).length, s = st(d);
+      return '<div class="card"><b>' + dmy(d.data) + ' · ' + esc(oculto(d) ? 'Sonho sensível' : (d.titulo || d.id)) + '</b><br><span class="m">' + (s === 1 ? n + ' evento(s)' : rot[s]) + '</span>' +
+        '<div class="chips"><button data-ev="novosonho" data-v="' + esc(d.id) + '">+ Evento</button>' + (s === 0 ? '<button data-ev="nenhum" data-v="' + esc(d.id) + '">Não houve eventos</button>' : '') + (s === 2 ? '<button data-ev="desnenhum" data-v="' + esc(d.id) + '">Desfazer</button>' : '') + '</div></div>';
+    }).join('');
+  }
+  const f = (v, t) => '<button class="' + (EV.filtro === v ? 'on' : '') + '" data-ev="filtro" data-v="' + v + '">' + t + '</button>';
+  const lst = S.ev.filter(e => (EV.apag || !(e._meta && e._meta.apagado)) && (EV.filtro === 'todos' || e.tipo === EV.filtro)).sort((a, b) => (b.data + (b.hora || '')).localeCompare(a.data + (a.hora || '')));
+  return h + '<button class="btn" data-ev="novo">+ Adicionar evento</button><div class="chips">' + f('todos', 'Todos') + f('PAR', 'Paralisia') + f('FD', 'Falso despertar') + f('SC', 'Semi-consciência') + f('AUT', 'Automatismo') +
+    '<button class="' + (EV.apag ? 'on' : '') + '" data-ev="apag">Mostrar apagados</button></div>' + (lst.length ? lst.map(evItem).join('') : '<p class="m">Nenhum evento.</p>');
+}
+function evCampo(p, tipo, rot, op, bloq) {
+  const v = edGp(EV.dd, p), at = 'data-ef="' + esc(p) + '" data-ek="' + tipo + '"', lb = '<label class="m">' + esc(rot) + '</label>';
+  if (tipo === 'tri') return lb + '<select ' + at + '>' + [['', 'Sem dado'], ['true', 'Sim'], ['false', 'Não']].map(o => '<option value="' + o[0] + '"' + (String(v == null ? '' : v) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>';
+  if (tipo === 'sel') return lb + '<select ' + at + (bloq ? ' disabled' : '') + '><option value="">Sem dado</option>' + Object.keys(op).map(k => '<option value="' + esc(k) + '"' + (String(v) === k ? ' selected' : '') + '>' + esc(op[k]) + '</option>').join('') + '</select>';
+  if (tipo === 'multi') return lb + Object.keys(op).map(k => '<label class="m" style="display:block"><input type="checkbox" data-ef="' + esc(p) + '" data-ek="multi" data-o="' + k + '"' + ((v || []).includes(k) ? ' checked' : '') + ' style="width:auto;margin-right:8px">' + esc(op[k]) + '</label>').join('');
+  if (tipo === 'area') return lb + '<textarea rows="3" ' + at + '>' + esc(v) + '</textarea>';
+  return lb + '<input type="' + ({date: 'date', time: 'time', num: 'number'}[tipo]) + '" ' + at + ' value="' + esc(v == null ? '' : v) + '">';
+}
+function vEvForm() {
+  const x = EV.dd, T = EVT[x.tipo];
+  const dsel = '<option value="">Nenhum</option>' + S.sonhos.slice().sort((a, b) => b.id.localeCompare(a.id)).map(d => '<option value="' + esc(d.id) + '"' + (x.sonho === d.id ? ' selected' : '') + '>' + dmy(d.data) + ' · ' + esc(oculto(d) ? 'Sonho sensível ' + d.id : (d.titulo || d.id)) + '</option>').join('') +
+    (x.sonho && !S.sonhos.some(d => d.id === x.sonho) ? '<option value="' + esc(x.sonho) + '" selected>Sonho ainda não importado (' + esc(x.sonho) + ')</option>' : '');
+  const esel = '<option value="">Nenhum</option>' + S.ev.filter(e => e.id !== x.id && !(e._meta && e._meta.apagado) && !evCiclo(x.id || '', e.id)).sort((a, b) => b.data.localeCompare(a.data)).map(e => '<option value="' + esc(e.id) + '"' + (x.depois_de === e.id ? ' selected' : '') + '>' + esc(evNome(e) + ' · ' + evQuando(e)) + '</option>').join('') +
+    (x.depois_de && !evAchar(x.depois_de) ? '<option value="' + esc(x.depois_de) + '" selected>Evento ainda não importado (' + esc(x.depois_de) + ')</option>' : '');
+  const apag = x._meta && x._meta.apagado;
+  return '<button class="btn sec" data-ev="voltar">← Voltar à lista</button><h2>' + (EV.novo ? 'Novo evento' : esc(evNome(x))) + '</h2>' + (EV.novo ? '' : '<p class="fp">' + esc(x.id) + '</p>') +
+    '<div class="card">' + (EV.novo ? '<label class="m">Tipo</label><select data-ef="tipo" data-ek="tipo">' + Object.keys(EVT).map(k => '<option value="' + k + '"' + (x.tipo === k ? ' selected' : '') + '>' + EVT[k].nome + ' (' + k + ')</option>').join('') + '</select>' : '<p class="m">Tipo travado depois de criado. Para corrigir, apague e crie outro.</p>') +
+    evCampo('data', 'date', 'Data (obrigatória)') + evCampo('hora', 'time', 'Hora (opcional)') +
+    '<label class="m">Sonho ligado</label><select data-ef="sonho" data-ek="sonho">' + dsel + '</select><label class="m">Veio depois de (outro evento)</label><select data-ef="depois_de" data-ek="dep">' + esel + '</select></div>' +
+    '<div class="card"><h3>' + esc(T.nome) + '</h3>' + T.c.map(c => evCampo('campos.' + c[0], c[1], c[2], c[3])).join('') + evCampo('notas', 'area', 'Notas') + '</div>' +
+    '<button class="btn" data-ev="revisar">Revisar alterações</button><div id="evrev">' + EV.rev + '</div>' +
+    (EV.novo ? '' : '<button class="btn sec" data-ev="baixar">Baixar este evento (.json)</button>' + (apag ? '<button class="btn sec" data-ev="restaurar">Restaurar este evento</button>' : '<button class="btn bad" data-ev="apagar">Apagar este evento</button>'));
+}
+function evGrupo(p) { return p.indexOf('campos.') === 0 ? p.split('.').slice(0, 2).join('.') : p.split('.')[0]; }
+function evDifs() {
+  const a = edAplan(EV.d0, '', {}), b = edAplan(EV.dd, '', {}), g = {}, nn = v => v === undefined ? null : v;
+  Object.keys(Object.assign({}, a, b)).forEach(p => { if (p.indexOf('_meta') === 0 || p === 'id') return; if (JSON.stringify(nn(a[p])) !== JSON.stringify(nn(b[p]))) g[evGrupo(p)] = true; });
+  return Object.keys(g).map(k => ({campo: k, a: edGp(EV.d0, k), b: edGp(EV.dd, k)}));
+}
+async function evGravar() {
+  const x = edCl(EV.dd), o = evDifs(), em = new Date().toISOString();
+  const erro = !/^\d{4}-\d{2}-\d{2}$/.test(x.data || '') ? 'A data é obrigatória.' : (x.campos && x.campos.repeticoes != null && x.campos.tipo_fd !== 'loop') ? 'O número de repetições só vale quando o tipo é Loop.' :
+    (x.depois_de && !EV.novo && evCiclo(x.id, x.depois_de)) ? 'Esse vínculo criaria um ciclo entre eventos.' : '';
+  if (erro) { EV.msg = erro; EV.rev = ''; render(); return; }
+  if (!x.hora) x.hora = null;
+  if (EV.novo) { x.id = evNovoId(x.tipo, x.data, x.hora); x._meta = {criado_em: em}; }
+  else x._meta = Object.assign({}, x._meta, {historico_edicoes: ((EV.d0._meta && EV.d0._meta.historico_edicoes) || []).concat(o.map(i => ({em, campo: i.campo, antes: i.a === undefined ? null : i.a, depois: i.b === undefined ? null : i.b})))});
+  await put('eventos', x);
+  S.ev = (await getAll('eventos'));
+  if (x.sonho) { const d = S.sonhos.find(s => s.id === x.sonho), n = d && evMarcaEventos(d, 'registrados'); if (n) await put('sonhos', n); }
+  await carregar();
+  EV.dd = null; EV.d0 = null; EV.rev = ''; EV.msg = (EV.novo ? 'Evento criado: ' + x.id : 'Alterações gravadas (' + o.length + ').') + ' Baixe um backup na aba Dados.'; EV.novo = false;
+  render();
+}
+function evNenhumTexto(e) { return JSON.stringify(e); }
+document.addEventListener('input', e => {
+  const t = e.target, p = t.dataset && t.dataset.ef;
+  if (!p || !EV.dd) return;
+  const k = t.dataset.ek, x = EV.dd; EV.rev = ''; const r = document.getElementById('evrev'); if (r) r.innerHTML = '';
+  if (k === 'tipo') { x.tipo = t.value; x.campos = {}; render(); return; }
+  let v;
+  if (k === 'multi') { const c = (edGp(x, p) || []).slice(), i = c.indexOf(t.dataset.o); if (t.checked && i < 0) c.push(t.dataset.o); if (!t.checked && i >= 0) c.splice(i, 1); v = c.length ? c : undefined; }
+  else if (k === 'tri') v = t.value === '' ? undefined : t.value === 'true';
+  else if (k === 'num') v = t.value === '' ? undefined : Number(t.value);
+  else v = String(t.value).trim() === '' ? (p === 'data' ? '' : null) : t.value;
+  if (k === 'sonho' && v && EV.novo) { const d = S.sonhos.find(s => s.id === v); if (d && !x.data) { x.data = d.data; if (!x.hora && d.tempo && d.tempo.hora_desperta) x.hora = d.tempo.hora_desperta; render(); } }
+  if (k === 'dep' && v && evCiclo(x.id || '', v)) { EV.msg = 'Esse vínculo criaria um ciclo entre eventos.'; render(); return; }
+  edSp(x, p, v);
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-ev]');
+  if (!t) return;
+  const a = t.dataset.ev, v = t.dataset.v, ev = EV.dd && EV.dd.id ? evAchar(EV.dd.id) : null;
+  if (a === 'aba') { EV.aba = v; EV.msg = ''; }
+  else if (a === 'filtro') EV.filtro = v;
+  else if (a === 'apag') EV.apag = !EV.apag;
+  else if (a === 'abrir') { const e0 = evAchar(v); if (!e0) return; EV.novo = false; EV.d0 = edCl(e0); EV.dd = edCl(e0); EV.dd.campos = EV.dd.campos || {}; EV.rev = ''; EV.msg = ''; window.scrollTo(0, 0); }
+  else if (a === 'novo' || a === 'novosonho') {
+    EV.novo = true; EV.d0 = {tipo: 'PAR', data: '', hora: null, sonho: null, depois_de: null, notas: null, campos: {}}; EV.dd = edCl(EV.d0); EV.rev = ''; EV.msg = ''; EV.aba = 'eventos'; S.v = 'ev';
+    if (a === 'novosonho') { const d = S.sonhos.find(s => s.id === v); if (d) { EV.dd.sonho = d.id; EV.dd.data = d.data || ''; EV.dd.hora = (d.tempo && d.tempo.hora_desperta) || null; } }
+    window.scrollTo(0, 0);
+  }
+  else if (a === 'voltar') { EV.dd = null; EV.d0 = null; EV.rev = ''; EV.novo = false; }
+  else if (a === 'nenhum' || a === 'desnenhum') {
+    const d = S.sonhos.find(s => s.id === v);
+    if (d && a === 'nenhum' && evDoSonho(v).length) EV.msg = 'Este sonho já tem eventos.';
+    else if (d) { const n = evMarcaEventos(d, a === 'nenhum' ? 'nenhum' : null); if (n) { await put('sonhos', n); await carregar(); } }
+  }
+  else if (!EV.dd) return;
+  else if (a === 'revisar') {
+    const o = evDifs();
+    EV.rev = EV.novo ? '<div class="card"><h3>Confirme o novo evento</h3><p>' + esc(EVT[EV.dd.tipo].nome) + ' · ' + esc(evQuando(EV.dd)) + '</p><button class="btn" data-ev="conf">Criar evento</button><button class="btn sec" data-ev="canc">Cancelar</button></div>' :
+      o.length ? '<div class="card"><h3>Confirme as alterações</h3>' + o.map(i => '<p><b>' + esc(NOMES[i.campo] || i.campo) + '</b> <span class="fp">' + esc(i.campo) + '</span><br><span class="m">antes:</span> ' + esc(edRes(i.a)) + '<br><span class="m">depois:</span> ' + esc(edRes(i.b)) + '</p>').join('') +
+        '<button class="btn" data-ev="conf">Confirmar e gravar</button><button class="btn sec" data-ev="canc">Cancelar</button></div>' : '<p class="m">Nenhuma alteração para gravar.</p>';
+  }
+  else if (a === 'conf') { await evGravar(); return; }
+  else if (a === 'canc') EV.rev = '';
+  else if (a === 'baixar' && ev) { baixar(ev.id + '.json', {formato: 'sasp-evento', exportado_em: new Date().toISOString(), evento: ev}); return; }
+  else if ((a === 'apagar' || a === 'restaurar') && ev) {
+    const x = edCl(ev), em = new Date().toISOString(); x._meta = x._meta || {};
+    const antes = !!x._meta.apagado; if (a === 'apagar') x._meta.apagado = true; else delete x._meta.apagado;
+    x._meta.historico_edicoes = (x._meta.historico_edicoes || []).concat([{em, campo: '_meta.apagado', antes, depois: a === 'apagar'}]);
+    await put('eventos', x); S.ev = await getAll('eventos'); EV.dd = null; EV.d0 = null; EV.msg = a === 'apagar' ? 'Evento apagado (fica no histórico; use "Mostrar apagados" para restaurar).' : 'Evento restaurado.';
+  }
+  render();
+});
+const sn = v => v === true ? 'Sim' : v === false ? 'Não' : null;
+const linhaT = (rot, txt) => txt == null || txt === '' ? '' : '<p><span class="m">' + esc(rot) + '</span><br>' + esc(txt) + '</p>';
+NOMES['_meta.extras.eventos_confirmados'] = 'Eventos de transição (marca)';
+function evCampoTxt(c, v) {
+  if (c[1] === 'tri') return sn(v);
+  if (c[1] === 'sel') return v ? (c[3][v] || v) : null;
+  if (c[1] === 'multi') return v && v.length ? v.map(k => c[3][k] || k).join(', ') : null;
+  return v == null || v === '' ? null : String(v);
+}
+function evCartao(e, aberto, extras) {
+  const T = EVT[e.tipo] || {nome: e.tipo, c: []}, cp = e.campos || {};
+  const linhas = T.c.map(c => linhaT(c[2], evCampoTxt(c, cp[c[0]]))).join('');
+  const resumo = T.c.map(c => evCampoTxt(c, cp[c[0]])).filter(Boolean).slice(0, 2).join(' · ');
+  const seg = S.ev.filter(x => x.depois_de === e.id && !(x._meta && x._meta.apagado)), ant = e.depois_de ? evAchar(e.depois_de) : null;
+  return '<details class="card"' + (aberto ? ' open' : '') + '><summary><b>' + esc(evNome(e)) + '</b> · ' + esc(evQuando(e)) + (resumo ? ' · ' + esc(resumo) : '') + '</summary>' + linhas + linhaT('Notas', e.notas) +
+    (e.depois_de ? linhaT('Veio depois de', ant ? evNome(ant) + ' · ' + evQuando(ant) : 'evento ainda não importado (' + e.depois_de + ')') : '') +
+    (seg.length ? linhaT('Seguido por', seg.map(x => evNome(x) + ' · ' + evQuando(x)).join('; ')) : '') + (extras || '') +
+    '<p class="fp">' + esc(e.id) + '</p><button class="btn sec" data-ev="abrirnav" data-v="' + esc(e.id) + '">Editar</button></details>';
+}
+function detalheExtras(d) {
+  const cv = d.contexto_vigilia || {}, lu = d.lucidez || {}, de = detalhe(d), ex = (d._meta && d._meta.extras) || {}, rt = cv.residuo_tardio || {}, reg = d.registrado_em;
+  const c1 = linhaT('Fato de dias ou semanas atrás apareceu?', rt.presente == null ? null : (rt.presente ? 'Sim' : 'Não')) + linhaT('Qual fato', rt.detalhes);
+  const c2 = linhaT('Estranhou algo na hora, sem ficar lúcido?', sn(lu.pre_lucidez)) + (temDet(d) ?
+    linhaT(LUNOME.nivel, de.nivel ? de.nivel + ' — ' + LUN[de.nivel] : null) + linhaT(LUNOME.gatilho_eficaz, de.gatilho_eficaz) + linhaT(LUNOME.rc_corrente, sn(de.rc_corrente)) + linhaT(LUNOME.rc_corrente_resultado, de.rc_corrente_resultado) +
+    linhaT(LUNOME.rc_outros, de.rc_outros) + linhaT(LUNOME.fenomenos, de.fenomenos) + linhaT(LUNOME.estabilizacao, (de.estabilizacao || []).map(k => LUE[k] || k).join(', ')) + linhaT(LUNOME.desfecho, de.desfecho) + linhaT(LUNOME.memoria_nitida, sn(de.memoria_nitida)) : '');
+  const hist = (d._meta && d._meta.historico_edicoes) || [];
+  const c3 = linhaT('Quando foi registrado', reg ? (String(reg).length > 10 ? dmy(String(reg).slice(0, 10)) + ' ' + String(reg).slice(11) : reg) : null) + linhaT('Memória antiga (campo provisório)', ex.memoria_remota) +
+    linhaT('Áudio como relógio', num(ex.audio_min_adormeceu) || num(ex.audio_min_acordou) ? 'Adormeceu no minuto ' + (num(ex.audio_min_adormeceu) ? ex.audio_min_adormeceu : '—') + ' e acordou no minuto ' + (num(ex.audio_min_acordou) ? ex.audio_min_acordou : '—') : null) +
+    linhaT('Eventos de transição', ex.eventos_confirmados === 'nenhum' ? 'Confirmado: nenhum evento' : ex.eventos_confirmados === 'registrados' ? 'Há eventos registrados' : null) +
+    linhaT('Marcas', [sens(d) ? 'Sonho sensível' : '', museu(d) ? 'Sonho antigo (memória)' : ''].filter(Boolean).join(' · ')) + linhaT('Histórico', hist.length ? hist.length + ' edição(ões) registrada(s)' : null);
+  return sec('Dias ou semanas atrás', c1) + sec('Pré-lucidez e detalhe da lucidez', c2 + plLinhas(d)) + sec('Registro e marcas', c3) + (d.notas_fora_narrativa ? sec('Texto fora da narrativa', '<div class="nar">' + esc(d.notas_fora_narrativa) + '</div>') : '');
+}
+function todosCampos(d) {
+  const out = [], meta = [], m = Object.assign({}, d._meta || {}), h1 = (m.historico_edicoes || []).length, h2 = (m.historico || []).length;
+  delete m.historico_edicoes; delete m.historico;
+  folhas(d, '', out); folhas(m, '_meta', meta);
+  return '<details class="card"><summary>Todos os campos (como estão gravados)</summary><p class="m">Nome em português, nome técnico (em cinza) e valor. Inclui os campos fora do CORE.</p>' + out.join('') +
+    (meta.length ? '<h3 style="margin-top:10px">Marcas e extras</h3>' + meta.join('') : '') + (h1 || h2 ? '<p class="m">' + h1 + ' edição(ões) e ' + h2 + ' substituição(ões) no histórico (veja em Registro, Estrutura, Ler).</p>' : '') + '</details>';
+}
+const vDetalhe0 = vDetalhe;
+vDetalhe = function (d) {
+  let h = vDetalhe0(d);
+  const es = evDoSonho(d.id).slice().sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
+  const ex = detalheExtras(d) + (es.length ? '<h3 style="margin-top:14px">Eventos de transição (' + es.length + ')</h3>' + es.map(e => evCartao(e, false)).join('') : '');
+  const i = h.indexOf('<details class="card"><summary>Texto original do relato</summary>');
+  h = i >= 0 ? h.slice(0, i) + ex + h.slice(i) : h + ex;
+  const j = h.indexOf('<button class="btn sec" data-a="baixar1"');
+  return j >= 0 ? h.slice(0, j) + todosCampos(d) + h.slice(j) : h + todosCampos(d);
+};
+const evSoltos = () => S.ev.filter(e => !(e._meta && e._meta.apagado) && (!e.sonho || !S.sonhos.some(d => d.id === e.sonho)));
+function vSoltos() {
+  const todos = evSoltos().sort((a, b) => (b.data + (b.hora || '')).localeCompare(a.data + (a.hora || ''))), livres = todos.filter(e => !e.sonho), pend = todos.filter(e => e.sonho);
+  const opts = S.sonhos.slice().sort((a, b) => b.id.localeCompare(a.id)).map(d => '<option value="' + esc(d.id) + '">' + dmy(d.data) + ' · ' + esc(oculto(d) ? 'Sonho sensível ' + d.id : (d.titulo || d.id)) + '</option>').join('');
+  const lig = e => '<label class="m">Ligar a um sonho</label><select id="lig_' + esc(e.id) + '"><option value="">Escolha um sonho…</option>' + opts + '</select><button class="btn" data-ev="ligar" data-v="' + esc(e.id) + '">Ligar</button>';
+  return (EV.msg ? '<div class="card out">' + esc(EV.msg) + '</div>' : '') + '<p class="m">Eventos de transição sem sonho ligado. Toque num evento para ver os campos; "Ligar" o prende a um sonho.</p>' +
+    (livres.length ? livres.map(e => evCartao(e, true, lig(e))).join('') : '<p class="m">Nenhum evento solto.</p>') +
+    (pend.length ? '<h3 style="margin-top:14px">Com sonho ainda não importado (' + pend.length + ')</h3><p class="m">Importe o arquivo do sonho e o vínculo se completa sozinho.</p>' + pend.map(e => evCartao(e, true, '<p class="m">Sonho esperado: ' + esc(e.sonho) + '</p>')).join('') : '');
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-ev="ligar"]');
+  if (!t) return;
+  const ev0 = evAchar(t.dataset.v), sel = document.getElementById('lig_' + t.dataset.v), id = sel && sel.value;
+  if (!ev0 || !id) { EV.msg = 'Escolha um sonho para ligar.'; render(); return; }
+  const x = edCl(ev0); x.sonho = id; x._meta = x._meta || {};
+  x._meta.historico_edicoes = (x._meta.historico_edicoes || []).concat([{em: new Date().toISOString(), campo: 'sonho', antes: ev0.sonho || null, depois: id}]);
+  await put('eventos', x); S.ev = await getAll('eventos');
+  const d = S.sonhos.find(s => s.id === id), n = d && evMarcaEventos(d, 'registrados');
+  if (n) await put('sonhos', n);
+  await carregar(); EV.msg = 'Evento ligado ao sonho.'; render();
+});
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-ev="abrirnav"]');
+  if (!t) return;
+  const e0 = evAchar(t.dataset.v); if (!e0) return;
+  S.v = 'ev'; EV.novo = false; EV.d0 = edCl(e0); EV.dd = edCl(e0); EV.dd.campos = EV.dd.campos || {}; EV.aba = 'eventos'; EV.rev = ''; EV.msg = ''; window.scrollTo(0, 0); render();
+});
+
+const sonhoRej = d => !d || !/^\d{8}-\d{4}$/.test(d.id || '') || typeof d.narrativa !== 'string' ? 'sem código ou sem narrativa' : !String(d.schema_version || '').startsWith('0.15') ? 'versão ' + (d.schema_version || '?') + ' (sonhos antigos entram numa etapa futura)' : '';
+const eventoRej = e => !e || !EVID.test(e.id || '') ? 'código de evento inválido' : e.id.split('-')[1] !== e.tipo ? 'o tipo não confere com o código' : !/^\d{4}-\d{2}-\d{2}$/.test(e.data || '') ? 'sem data' : '';
+async function importarLote(arr, rej, subst) {
+  const validos = [];
+  arr.forEach(p => { const m = sonhoRej(p[0]); if (m) rej.push(((p[0] && p[0].id) || p[1]) + ': ' + m); else validos.push(p[0]); });
+  let novo = 0, sub = 0, mant = 0;
+  for (const d of validos) {
+    const old = await get('sonhos', d.id);
+    if (old) {
+      if (!subst) { mant++; continue; }
+      const {_meta, ...ant} = old;
+      d._meta = Object.assign({}, d._meta || {}, {historico: ((_meta && _meta.historico) || []).concat([{em: new Date().toISOString(), anterior: ant}])});
+      if (_meta && _meta.historico_edicoes) d._meta.historico_edicoes = _meta.historico_edicoes;
+      sub++;
+    } else novo++;
+    await put('sonhos', d);
+  }
+  await carregar();
+  return novo + ' novo(s), ' + sub + ' substituído(s), ' + mant + ' mantido(s), ' + rej.length + ' recusado(s).' + (rej.length ? '\nRecusados:\n- ' + rej.join('\n- ') : '');
+}
+async function importarEventos(evs, subst) {
+  const rej = [], ok = [];
+  evs.forEach(p => { const m = eventoRej(p[0]); if (m) rej.push(((p[0] && p[0].id) || p[1]) + ': ' + m); else ok.push(p[0]); });
+  let novo = 0, sub = 0, mant = 0, pend = 0;
+  for (const e of ok) {
+    const old = evAchar(e.id);
+    if (old) {
+      if (!subst) { mant++; continue; }
+      const {_meta, ...ant} = old;
+      e._meta = Object.assign({}, e._meta || {}, {historico: ((_meta && _meta.historico) || []).concat([{em: new Date().toISOString(), anterior: ant}])});
+      if (_meta && _meta.historico_edicoes) e._meta.historico_edicoes = _meta.historico_edicoes;
+      sub++;
+    } else novo++;
+    if (e.sonho && !S.sonhos.some(d => d.id === e.sonho)) pend++;
+    await put('eventos', e);
+    S.ev = S.ev.filter(x => x.id !== e.id).concat([e]);
+  }
+  S.ev = await getAll('eventos');
+  return novo + ' novo(s), ' + sub + ' substituído(s), ' + mant + ' mantido(s), ' + rej.length + ' recusado(s)' + (pend ? ', ' + pend + ' com sonho ainda não importado' : '') + '.' + (rej.length ? '\nRecusados:\n- ' + rej.join('\n- ') : '');
+}
+async function aplicarLote(p, subst) {
+  let msg = p.soEventos ? (p.rej.length ? 'Recusados:\n- ' + p.rej.join('\n- ') + '\n' : '') : await importarLote(p.arr, p.rej, subst);
+  if (p.evs.length) msg += (msg ? '\n' : '') + 'Eventos: ' + await importarEventos(p.evs, subst);
+  if (p.dias && p.dias.length) msg += (msg ? '\n' : '') + 'Notas do dia: ' + await importarDias(p.dias, subst);
+  S.msg = 'Arquivos lidos: ' + p.nf + '. ' + (msg || 'Nada para importar.');
+}
+async function impJSON(files, soBackup, soEventos) {
+  try {
+    const arr = [], rej = [], evs = [], dias = [];
+    const lista = Array.from(files || []);
+    for (const f of lista) {
+      let j;
+      try { j = JSON.parse((await f.text()).replace(/^\uFEFF/, '')); } catch (er) { rej.push(f.name + ': arquivo inválido (não é um JSON legível)'); continue; }
+      const bk = !!(j && j.formato === 'sasp-v15-backup'), e1 = !!(j && j.formato === 'sasp-evento');
+      if (soEventos && !e1 && !(bk && Array.isArray(j.eventos))) { rej.push(f.name + ': não é um arquivo de evento'); continue; }
+      if (soBackup && !bk) { rej.push(f.name + ': não é um backup do SASP (use "Importar sonhos")'); continue; }
+      if (!soEventos && !soBackup && e1) { rej.push(f.name + ': é um evento (use "Importar eventos")'); continue; }
+      if (e1) { evs.push([j.evento, f.name]); continue; }
+      if (bk && j.aliases) await mergeAliases(j.aliases);
+      if (bk && Array.isArray(j.eventos)) j.eventos.forEach(x => evs.push([x, f.name]));
+      if (bk && Array.isArray(j.dias)) j.dias.forEach(x => dias.push([x, f.name]));
+      if (!soEventos) (Array.isArray(j) ? j : (bk ? (j.sonhos || []) : [j])).forEach(d => arr.push([d, f.name]));
+    }
+    const p = {arr, rej, evs, dias, soEventos: !!soEventos, nf: lista.length};
+    let ja = 0;
+    for (const x of arr) if (!sonhoRej(x[0]) && await get('sonhos', x[0].id)) ja++;
+    for (const x of evs) if (!eventoRej(x[0]) && evAchar(x[0].id)) ja++;
+    for (const x of dias) if (!diaRej(x[0]) && diaNota(x[0].id)) ja++;
+    if (ja) { p.ja = ja; S.pend = p; S.msg = ''; }
+    else await aplicarLote(p, false);
+  } catch (er) { S.msg = 'Erro ao importar: ' + (er && er.message ? er.message : er); }
+  render();
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-i]');
+  if (!t) return;
+  const p = S.pend, a = t.dataset.i;
+  if (!p) return;
+  S.pend = null;
+  try { if (a === 'cancel') S.msg = 'Importação cancelada.'; else await aplicarLote(p, a === 'subst'); } catch (er) { S.msg = 'Erro ao importar: ' + (er && er.message ? er.message : er); }
+  render();
+});
+/* ---------- Registro: Pré-lucidez ---------- */
+const PL = {id: null, dd: null, d0: null, rev: '', msg: '', q: ''};
+const PLN = {passageira: 'Passageira: dúvida rápida', quase_certeza: 'Quase certeza: achou muito estranho, mas não virou lúcido'};
+const PLCAMPOS = ['incongruencia', 'reacao', 'bloqueio', 'nivel_suspeita'];
+const PLNOME = {incongruencia: 'O que gerou o estranhamento', reacao: 'O que você pensou ou fez na hora', bloqueio: 'O que faltou para a lucidez acontecer', nivel_suspeita: 'Nível de suspeita'};
+PLCAMPOS.forEach(k => { NOMES['_meta.extras.pre_lucidez_detalhe.' + k] = PLNOME[k]; });
+TRAD['_meta.extras.pre_lucidez_detalhe.nivel_suspeita'] = PLN;
+const plDet = d => (d._meta && d._meta.extras && d._meta.extras.pre_lucidez_detalhe) || {};
+const temPL = d => Object.keys(plDet(d)).length > 0;
+const plEstado = d => d.lucidez && d.lucidez.ocorreu === true ? 'lucido' : (d.lucidez && d.lucidez.pre_lucidez === true ? 'ok' : 'sem');
+const plGrupo = d => temPL(d) ? 1 : (d.lucidez && d.lucidez.pre_lucidez === true && plEstado(d) === 'ok' ? 0 : 2);
+const plLinhas = d => PLCAMPOS.map(k => linhaT(PLNOME[k], k === 'nivel_suspeita' ? (plDet(d)[k] ? (PLN[plDet(d)[k]] || plDet(d)[k]) : null) : plDet(d)[k])).join('');
+function plItens() {
+  const q = norm(PL.q);
+  const lst = S.sonhos.filter(d => !q || norm(dmy(d.data) + ' ' + d.data + ' ' + d.id + ' ' + (oculto(d) ? '' : (d.titulo || ''))).includes(q)).sort((a, b) => plGrupo(a) - plGrupo(b) || b.id.localeCompare(a.id));
+  const tag = d => ['<span class="tag lu">Pendente</span>', '<span class="tag">Preenchido</span>', '<span class="tag">' + (plEstado(d) === 'lucido' ? 'Com lucidez' : 'Sem pré-lucidez') + '</span>'][plGrupo(d)];
+  return lst.length ? lst.map(d => '<div class="card item" data-pl="abrir" data-v="' + esc(d.id) + '"><div><div class="t">' + dmy(d.data) + ' · ' + esc(oculto(d) ? 'Sonho sensível' : (d.titulo || d.id)) + '</div><div class="m">' + esc(d.id) + '</div>' + tag(d) + '</div></div>').join('') : '<p class="m">Nenhum sonho encontrado.</p>';
+}
+function vPreLuc() {
+  const d = PL.id && S.sonhos.find(x => x.id === PL.id);
+  if (d) return vPlForm(d);
+  const pend = S.sonhos.filter(x => plGrupo(x) === 0).length;
+  return (PL.msg ? '<div class="card out">' + esc(PL.msg) + '</div>' : '') + '<input type="search" id="plq" placeholder="Buscar por data, código ou título" value="' + esc(PL.q) + '">' +
+    '<p class="m">' + pend + ' pendente(s) (com pré-lucidez e sem detalhe). Pendentes primeiro, depois os preenchidos e os demais.</p><div id="plres">' + plItens() + '</div>';
+}
+function vPlForm(d) {
+  if (!PL.dd) { PL.dd = edCl(plDet(d)); PL.d0 = edCl(plDet(d)); }
+  const x = PL.dd, est = plEstado(d), bl = est !== 'ok', lu = d.lucidez || {};
+  const env = h => bl ? '<div class="bloq">' + h + '</div>' : h, dis = bl ? ' disabled' : '';
+  const area = k => env('<label class="m">' + esc(PLNOME[k]) + '</label><textarea rows="3" data-pf="' + k + '" data-pt="area"' + dis + '>' + esc(x[k] || '') + '</textarea>');
+  const nivel = env('<label class="m">' + esc(PLNOME.nivel_suspeita) + '</label><select data-pf="nivel_suspeita" data-pt="nivel"' + dis + '><option value="">Sem dado</option>' + Object.keys(PLN).map(k => '<option value="' + k + '"' + (x.nivel_suspeita === k ? ' selected' : '') + '>' + esc(PLN[k]) + '</option>').join('') + '</select>');
+  const gat = (Array.isArray(lu.gatilhos_perdidos) ? lu.gatilhos_perdidos : []).map(g => '<p><span class="tag">' + lab(L.lab, g.categoria_laberge) + '</span> ' + esc(g.descricao) + '</p>').join('');
+  return '<button class="btn sec" data-pl="voltar">← Voltar à lista</button><h2>' + esc(oculto(d) ? 'Sonho sensível' : (d.titulo || d.id)) + '</h2><p class="m">' + dmy(d.data) + ' · ' + esc(d.id) + '</p>' +
+    (est === 'lucido' ? '<div class="card"><p>Este sonho teve lucidez. O detalhe de pré-lucidez é para sonhos em que o estranhamento não virou lucidez. Use a aba Lucidez.</p><button class="btn sec" data-pl="luc" data-v="' + esc(d.id) + '">Ir para a aba Lucidez</button></div>' :
+      est === 'sem' ? '<div class="card"><p>Este sonho não está marcado com pré-lucidez. Os campos ficam bloqueados.</p><button class="btn sec" data-pl="est" data-v="' + esc(d.id) + '">Corrigir na Estrutura</button></div>' : '') +
+    (gat ? '<div class="card"><h3>Sinais propostos pelo CORE (só leitura)</h3>' + gat + '</div>' : '') +
+    (lu.notas ? '<div class="card"><h3>Notas sobre a lucidez, do CORE (editar na Estrutura)</h3><div class="nar">' + esc(lu.notas) + '</div></div>' : '') +
+    '<div class="card"><h3>Pré-lucidez</h3>' + area('incongruencia') + area('reacao') + area('bloqueio') + nivel + '</div>' +
+    (bl ? '' : '<button class="btn" data-pl="revisar">Revisar alterações</button><div id="plrev">' + PL.rev + '</div>');
+}
+function plDifs() {
+  const a = PL.d0 || {}, b = PL.dd || {}, nn = v => v === undefined ? null : v;
+  return PLCAMPOS.filter(k => JSON.stringify(nn(a[k])) !== JSON.stringify(nn(b[k]))).map(k => ({campo: '_meta.extras.pre_lucidez_detalhe.' + k, k, a: a[k], b: b[k]}));
+}
+const plRes = (k, v) => v == null || v === '' ? '(vazio)' : k === 'nivel_suspeita' ? (PLN[v] || v) : String(v);
+async function plGravar(d) {
+  const x = edCl(d), nd = edCl(PL.dd), o = plDifs(), em = new Date().toISOString();
+  x._meta = x._meta || {}; x._meta.extras = x._meta.extras || {};
+  if (Object.keys(nd).length) x._meta.extras.pre_lucidez_detalhe = nd; else delete x._meta.extras.pre_lucidez_detalhe;
+  if (!Object.keys(x._meta.extras).length) delete x._meta.extras;
+  x._meta.historico_edicoes = (x._meta.historico_edicoes || []).concat(o.map(i => ({em, campo: i.campo, antes: i.a === undefined ? null : i.a, depois: i.b === undefined ? null : i.b})));
+  await put('sonhos', x);
+  await carregar();
+  PL.dd = null; PL.d0 = null; PL.rev = ''; PL.id = null;
+  PL.msg = Object.keys(nd).length ? 'Detalhe de pré-lucidez gravado (' + o.length + ' mudança(s)). Baixe um backup na aba Dados.' : 'Detalhe apagado: o sonho voltou para Pendentes.';
+  render();
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'plq') { PL.q = t.value; const r = document.getElementById('plres'); if (r) r.innerHTML = plItens(); return; }
+  const k = t.dataset && t.dataset.pf;
+  if (!k || !PL.dd) return;
+  PL.rev = ''; const rv = document.getElementById('plrev'); if (rv) rv.innerHTML = '';
+  if (String(t.value).trim() === '') delete PL.dd[k]; else PL.dd[k] = t.value;
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-pl]');
+  if (!t) return;
+  const a = t.dataset.pl, v = t.dataset.v, d = S.sonhos.find(s => s.id === (v || PL.id));
+  if (a === 'abrir') { PL.id = v; PL.dd = null; PL.rev = ''; PL.msg = ''; window.scrollTo(0, 0); }
+  else if (a === 'voltar') { PL.id = null; PL.dd = null; PL.rev = ''; }
+  else if (a === 'est') { if (!d) return; S.v = 'est'; E.id = d.id; E.aba = 'editar'; E.sec = 'lucidez'; E.ddId = null; E.dr = novoDraft(d); E.rev = ''; E.msg = ''; window.scrollTo(0, 0); }
+  else if (a === 'luc') { if (!d) return; S.v = 'luc'; LU.id = d.id; LU.dd = null; LU.rev = ''; LU.msg = ''; window.scrollTo(0, 0); }
+  else if (!d || !PL.dd) return;
+  else if (a === 'revisar') {
+    const o = plDifs();
+    PL.rev = o.length ? '<div class="card"><h3>Confirme as alterações</h3>' + o.map(i => '<p><b>' + esc(PLNOME[i.k]) + '</b> <span class="fp">' + esc(i.campo) + '</span><br><span class="m">antes:</span> ' + esc(plRes(i.k, i.a)) + '<br><span class="m">depois:</span> ' + esc(plRes(i.k, i.b)) + '</p>').join('') +
+      '<button class="btn" data-pl="conf">Confirmar e gravar</button><button class="btn sec" data-pl="canc">Cancelar</button></div>' : '<p class="m">Nenhuma alteração para gravar.</p>';
+  }
+  else if (a === 'conf') { await plGravar(d); return; }
+  else if (a === 'canc') PL.rev = '';
+  render();
+});
+
+/* ---------- Reparo de nomes de campo (varredura) ---------- */
+Object.assign(S, {rep: null});
+NOMES['notas_fora_narrativa'] = 'Texto retirado da narrativa (fora da cena)';
+const REPAROS = [{id: 'papel_na_scene', nome: 'papel_na_scene → papel_na_cena (pessoas)', de: 'papel_na_scene', para: 'papel_na_cena'}];
+function reparoEm(d, r) {
+  const pers = d.entidades && Array.isArray(d.entidades.personagens) ? d.entidades.personagens : [];
+  let n = 0, conf = 0;
+  const novo = pers.map(p => {
+    if (!p || typeof p !== 'object' || !(r.de in p)) return p;
+    const q = Object.assign({}, p), v = q[r.de];
+    delete q[r.de];
+    if (q[r.para] == null || q[r.para] === '') { q[r.para] = v; n++; }
+    else if (v == null || v === '' || q[r.para] === v) n++;
+    else { conf++; q[r.de] = v; }
+    return q;
+  });
+  return {n, conf, novo};
+}
+function varrer() {
+  S.rep = REPAROS.map(r => {
+    let n = 0, conf = 0; const ds = [];
+    S.sonhos.forEach(d => { const x = reparoEm(d, r); if (x.n) { ds.push(d.id); n += x.n; } conf += x.conf; });
+    return {r, ds, n, conf};
+  });
+}
+async function aplicarReparos() {
+  const em = new Date().toISOString(); let sonhos = 0;
+  for (const rp of S.rep) for (const id of rp.ds) {
+    const d = S.sonhos.find(x => x.id === id), x = reparoEm(d, rp.r);
+    if (!x.n) continue;
+    const c = edCl(d), antes = edCl(d.entidades.personagens);
+    c.entidades.personagens = x.novo;
+    c._meta = c._meta || {};
+    c._meta.historico_edicoes = (c._meta.historico_edicoes || []).concat([{em, campo: 'entidades.personagens', antes, depois: edCl(x.novo), motivo: 'reparo: ' + rp.r.nome}]);
+    await put('sonhos', c); sonhos++;
+  }
+  await carregar();
+  S.rep = null; S.msg = 'Reparo concluído: ' + sonhos + ' sonho(s) corrigido(s). Cada um tem a mudança no histórico.';
+}
+function vReparo() {
+  const rp = S.rep;
+  return '<div class="card"><h3>Verificar nomes de campo</h3><p>Procura nomes de campo errados conhecidos nos sonhos da base e mostra o que seria corrigido, antes de mudar qualquer coisa.</p>' +
+    '<button class="btn sec" data-r="verificar">Verificar a base</button>' +
+    (rp ? rp.map(x => '<p><b>' + esc(x.r.nome) + '</b><br><span class="m">' + (x.n ? x.n + ' pessoa(s) em ' + x.ds.length + ' sonho(s)' : 'nada para corrigir') + (x.conf ? ' · ' + x.conf + ' conflito(s): os dois campos têm texto diferente, e esses não são mexidos' : '') + '</span></p>').join('') +
+      (rp.some(x => x.n) ? '<button class="btn" data-r="corrigir">Corrigir tudo (cada sonho guarda a mudança no histórico)</button>' : '') : '') + '</div>';
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-r]');
+  if (!t) return;
+  try { if (t.dataset.r === 'verificar') { S.msg = ''; varrer(); } else if (t.dataset.r === 'corrigir' && S.rep) await aplicarReparos(); }
+  catch (er) { S.msg = 'Erro no reparo: ' + (er && er.message ? er.message : er); }
+  render();
+});
+
+/* ---------- Análise: Pesquisa (consulta montada) ---------- */
+const PM = {qtd: 'Quantidade de sonhos', viv: 'Média de vividez (1 a 5)', lat: 'Média de latência (minutos entre acordar e registrar)', tam: 'Média do tamanho da narrativa (caracteres)', tlu: 'Taxa de lucidez (%)', tpre: 'Taxa de pré-lucidez (%)'};
+const PG = {sono: 'Tipo de sono', laberge: 'Categoria Laberge', tag: 'Tag', alcool: 'Presença de álcool', luc: 'Lucidez', hora: 'Hora do despertar'};
+const PFAIXAS = ['18-20h', '21-23h', '00-02h', '03-05h', '06-08h', '09-11h', '12-14h', '15-17h'];
+const pFaixa = h => PFAIXAS[Math.floor(((Number(String(h).slice(0, 2)) - 18 + 24) % 24) / 3)];
+const PQ = {m: 'qtd', g: 'sono', tag: '', sono: '', museu: false, de: '', ate: ''};
+const pBloq = (m, g) => g === 'luc' && (m === 'tlu' || m === 'tpre') ? 'Bloqueado: a taxa de ' + (m === 'tlu' ? 'lucidez' : 'pré-lucidez') + ' já é o que o agrupamento "Lucidez" separa. O resultado seria sempre 100% ou 0%.' : '';
+const pGrupos = {
+  sono: d => d.sono && d.sono.tipo ? [d.sono.tipo] : [],
+  laberge: d => Array.isArray(d.lucidez && d.lucidez.gatilhos_perdidos) ? Array.from(new Set(d.lucidez.gatilhos_perdidos.map(g => g && g.categoria_laberge).filter(Boolean))) : [],
+  tag: d => Array.isArray(d.tags) ? Array.from(new Set(d.tags)) : [],
+  alcool: d => d.sono && typeof d.sono.alcool === 'boolean' ? [d.sono.alcool ? 'Sim' : 'Não'] : [],
+  luc: d => { const l = d.lucidez || {}; return l.ocorreu === true ? ['Lúcido'] : l.ocorreu === false && l.pre_lucidez === true ? ['Pré-lúcido'] : l.ocorreu === false && l.pre_lucidez === false ? ['Nenhum'] : []; },
+  hora: d => d.tempo && /^\d{2}:\d{2}$/.test(d.tempo.hora_desperta || '') ? [pFaixa(d.tempo.hora_desperta)] : []
+};
+const pRot = (g, k) => g === 'sono' ? lab(L.sono, k) : g === 'laberge' ? lab(L.lab, k) : g === 'tag' ? k.replace(/_/g, ' ') : k;
+function pValor(m, ds) {
+  const n = ds.length;
+  if (m === 'qtd') return {valor: n, base: n, tx: null};
+  if (m === 'tlu' || m === 'tpre') {
+    const cmp = m === 'tlu' ? (d => d.lucidez && typeof d.lucidez.ocorreu === 'boolean' ? d.lucidez.ocorreu : null) : (d => d.lucidez && typeof d.lucidez.pre_lucidez === 'boolean' ? d.lucidez.pre_lucidez : null);
+    const r = ds.map(cmp).filter(x => x !== null), k = r.filter(Boolean).length;
+    return {valor: r.length ? 100 * k / r.length : null, base: r.length, tx: r.length ? k + ' de ' + r.length : 'sem resposta'};
+  }
+  const vs = m === 'viv' ? ds.map(d => d.vividez).filter(num) : m === 'lat' ? ds.map(latencia).filter(num) : ds.map(d => typeof d.narrativa === 'string' ? d.narrativa.length : null).filter(num);
+  return {valor: vs.length ? media(vs) : null, base: vs.length, tx: null};
+}
+function pesquisar(q) {
+  const todos = S.sonhos, gerar = pGrupos[q.g], mp = {};
+  const f = todos.filter(d => (q.museu || !museu(d)) && (!q.tag || (Array.isArray(d.tags) && d.tags.includes(q.tag))) && (!q.sono || (d.sono && d.sono.tipo === q.sono)) && (!q.de || (d.data && d.data >= q.de)) && (!q.ate || (d.data && d.data <= q.ate)));
+  f.forEach(d => gerar(d).forEach(k => { (mp[k] = mp[k] || []).push(d); }));
+  let ks = Object.keys(mp);
+  if (q.g === 'hora') ks = PFAIXAS.filter(x => mp[x]);
+  else if (q.g === 'laberge') ks = ['forma', 'contexto', 'acao', 'consciencia'].filter(x => mp[x]);
+  else if (q.g === 'alcool') ks = ['Sim', 'Não'].filter(x => mp[x]);
+  else if (q.g === 'luc') ks = ['Lúcido', 'Pré-lúcido', 'Nenhum'].filter(x => mp[x]);
+  else ks.sort((a, b) => mp[b].length - mp[a].length || a.localeCompare(b));
+  const linhas = ks.map(k => Object.assign({grupo: pRot(q.g, k), chave: k, n: mp[k].length}, pValor(q.m, mp[k])));
+  return {total: todos.length, filtrado: f.length, fora: f.filter(d => !gerar(d).length).length, sobre: q.g === 'laberge' || q.g === 'tag', linhas};
+}
+function pDescr(q) {
+  const p = [PM[q.m] + ', por ' + PG[q.g].toLowerCase()];
+  if (q.tag) p.push('só sonhos com a tag ' + q.tag.replace(/_/g, ' '));
+  if (q.sono) p.push('só tipo de sono: ' + lab(L.sono, q.sono));
+  if (q.de || q.ate) p.push('período: ' + (q.de ? dmy(q.de) : 'início') + ' a ' + (q.ate ? dmy(q.ate) : 'hoje'));
+  p.push(q.museu ? 'memórias antigas incluídas' : 'memórias antigas excluídas');
+  return p.join('; ') + '.';
+}
+function pBarras(linhas, m) {
+  const pct = m === 'tlu' || m === 'tpre', un = m === 'lat' ? ' min' : m === 'tam' ? ' car.' : '';
+  const mx = m === 'viv' ? 5 : pct ? 100 : Math.max(1, ...linhas.map(l => l.valor || 0));
+  const fv = l => l.valor == null ? 'sem dados' : m === 'qtd' ? String(l.valor) : pct ? Math.round(l.valor) + '%' : f1(l.valor) + un;
+  return linhas.map(l => '<div class="br"><div class="bl">' + esc(l.grupo) + '</div><div class="bt"><div class="bf" style="width:' + (l.valor == null ? 0 : Math.min(100, 100 * l.valor / mx)) + '%"></div></div><div class="bn">' + fv(l) +
+    '<br><span class="m">N ' + l.n + (m !== 'qtd' && l.base !== l.n ? ' · base ' + l.base : '') + (pct && l.tx ? ' · ' + l.tx : '') + '</span></div></div>').join('');
+}
+function vPesquisa() {
+  const q = PQ, bloq = pBloq(q.m, q.g), r = bloq ? null : pesquisar(q);
+  const sel = (k, ops, dis) => '<select data-pq="' + k + '">' + Object.keys(ops).map(o => '<option value="' + esc(o) + '"' + (String(q[k]) === o ? ' selected' : '') + (dis && dis(o) ? ' disabled' : '') + '>' + esc(ops[o]) + (dis && dis(o) ? ' (bloqueado)' : '') + '</option>').join('') + '</select>';
+  const usadas = Array.from(new Set(S.sonhos.reduce((a, d) => a.concat(Array.isArray(d.tags) ? d.tags : []), [])));
+  const tagsOp = {'': 'Qualquer tag'}; Array.from(new Set(TAGSLISTA.concat(usadas))).sort().forEach(k => { tagsOp[k] = k.replace(/_/g, ' '); });
+  const form = '<div class="card"><h3>Montar a consulta</h3><label class="m">O que medir (eixo Y)</label>' + sel('m', PM, o => !!pBloq(o, q.g)) + '<label class="m">Como agrupar (eixo X)</label>' + sel('g', PG, o => !!pBloq(q.m, o)) +
+    '<h3 style="margin-top:12px">Filtros (opcional)</h3><label class="m">Só sonhos com a tag</label>' + sel('tag', tagsOp) + '<label class="m">Só tipo de sono</label>' + sel('sono', Object.assign({'': 'Qualquer tipo'}, L.sono)) +
+    '<label class="m">De</label><input type="date" data-pq="de" value="' + esc(q.de) + '"><label class="m">Até</label><input type="date" data-pq="ate" value="' + esc(q.ate) + '">' +
+    '<label class="m" style="display:block;margin-top:8px"><input type="checkbox" data-pq="museu"' + (q.museu ? ' checked' : '') + ' style="width:auto;margin-right:8px">Incluir memórias antigas (ficam fora por padrão)</label></div>';
+  if (bloq) return form + '<div class="card"><p>' + esc(bloq) + '</p></div>';
+  const corpo = '<div class="card"><h3>Consulta</h3><p>' + esc(pDescr(q)) + '</p><p class="m">' + r.filtrado + ' de ' + r.total + ' sonho(s) entram na consulta.</p></div>' +
+    '<div class="card"><h3>' + esc(PM[q.m]) + ' por ' + esc(PG[q.g].toLowerCase()) + '</h3>' + (r.linhas.length ? pBarras(r.linhas, q.m) : '<p class="m">Nenhum grupo com dado.</p>') +
+    (r.sobre ? '<p class="m">As barras se sobrepõem: um sonho pode estar em mais de um grupo, e elas não somam o total.</p>' : '') +
+    (r.fora ? '<p class="m">' + r.fora + ' sonho(s) sem o dado deste agrupamento ficaram fora (dado ausente nunca conta como zero).</p>' : '') + '</div>' +
+    (r.linhas.length ? '<div class="card"><h3>Tabela</h3><div style="overflow-x:auto"><table class="tb"><tr><th>Grupo</th><th>N</th><th>Valor</th><th>Base</th></tr>' + r.linhas.map(l => '<tr><td>' + esc(l.grupo) + '</td><td>' + l.n + '</td><td>' + (l.valor == null ? '—' : esc(String(Math.round(l.valor * 100) / 100))) + '</td><td>' + l.base + '</td></tr>').join('') + '</table></div>' +
+      '<button class="btn sec" data-px="csv">Baixar tabela (CSV)</button><button class="btn sec" data-px="json">Baixar resultado (JSON)</button><p class="m">O arquivo leva só números agregados e a consulta escrita, sem texto de sonho. Os sonhos marcados como sensíveis entram nas contas.</p></div>' : '');
+  return form + corpo;
+}
+function baixarTexto(nome, txt, mime) {
+  const url = URL.createObjectURL(new Blob([txt], {type: mime}));
+  const a = document.createElement('a');
+  a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function pCsv(q, r) {
+  const aspas = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const l = ['# Consulta: ' + pDescr(q), '# Gerado em: ' + new Date().toISOString(), '# Sonhos na consulta: ' + r.filtrado + ' de ' + r.total + (r.sobre ? ' (barras sobrepostas: um sonho pode aparecer em mais de um grupo)' : ''), 'grupo,n,valor,base,detalhe'];
+  r.linhas.forEach(x => l.push([aspas(x.grupo), x.n, x.valor == null ? '' : Math.round(x.valor * 100) / 100, x.base, aspas(x.tx || '')].join(',')));
+  return l.join('\n') + '\n';
+}
+document.addEventListener('change', e => {
+  const t = e.target, k = t.dataset && t.dataset.pq;
+  if (!k) return;
+  PQ[k] = t.type === 'checkbox' ? t.checked : t.value;
+  if (k === 'm' && PQ.g === 'luc' && pBloq(PQ.m, PQ.g)) PQ.g = 'sono';
+  render();
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-px]');
+  if (!t || pBloq(PQ.m, PQ.g)) return;
+  const r = pesquisar(PQ), dia = new Date().toISOString().slice(0, 10);
+  if (t.dataset.px === 'csv') baixarTexto('sasp-pesquisa-' + dia + '.csv', pCsv(PQ, r), 'text/csv;charset=utf-8');
+  else baixar('sasp-pesquisa-' + dia + '.json', {formato: 'sasp-pesquisa', gerado_em: new Date().toISOString(), consulta: {texto: pDescr(PQ), metrica: PQ.m, agrupamento: PQ.g, filtros: {tag: PQ.tag || null, tipo_de_sono: PQ.sono || null, de: PQ.de || null, ate: PQ.ate || null, memorias_antigas_incluidas: !!PQ.museu}},
+    n_total: r.total, n_na_consulta: r.filtrado, barras_sobrepostas: r.sobre, linhas: r.linhas.map(x => ({grupo: x.grupo, n: x.n, valor: x.valor == null ? null : Math.round(x.valor * 100) / 100, base: x.base, detalhe: x.tx}))});
+});
+
+/* ---------- Calendário: notas do dia ---------- */
+Object.assign(S, {dias: [], diaApagar: null, diaMsg: ''});
+const DIAS_ESTADO = {sem_sonho: 'Sem sonho lembrado', nao_registrei: 'Não registrei', outro: 'Outro'};
+const diaRej = x => !x || !/^\d{4}-\d{2}-\d{2}$/.test(x.id || '') ? 'data inválida' : (x.estado != null && !DIAS_ESTADO[x.estado]) ? 'estado desconhecido' : (x.texto != null && typeof x.texto !== 'string') ? 'texto inválido' : '';
+const diaNota = k => S.dias.find(x => x.id === k);
+const diaSonhos = k => S.sonhos.filter(d => d.data === k);
+const diaPonto = n => n ? '<i class="pt ' + (n.estado || 'so_texto') + '"></i>' : '';
+async function diaSalvar(k, estado, texto) {
+  if (estado === 'sem_sonho' && diaSonhos(k).length) { S.diaMsg = 'Este dia tem sonho: "Sem sonho lembrado" não vale aqui.'; return; }
+  const t = String(texto || '').trim() || null, e = estado || null;
+  if (!e && !t) { S.diaMsg = 'Escolha um estado ou escreva uma nota (ou apague a nota).'; return; }
+  const old = diaNota(k), em = new Date().toISOString(), hist = ((old && old._meta && old._meta.historico_edicoes) || []).slice();
+  if (old) {
+    if ((old.estado || null) !== e) hist.push({em, campo: 'estado', antes: old.estado || null, depois: e});
+    if ((old.texto || null) !== t) hist.push({em, campo: 'texto', antes: old.texto || null, depois: t});
+  }
+  await put('dias', {id: k, estado: e, texto: t, atualizado_em: em, _meta: {historico_edicoes: hist}});
+  S.dias = await getAll('dias'); S.diaMsg = 'Nota do dia gravada.';
+}
+async function diaApagarNota(k) {
+  await del('dias', k);
+  S.dias = await getAll('dias'); S.diaApagar = null; S.diaMsg = 'Nota apagada: o dia volta a "sem informação".';
+}
+async function importarDias(lst, subst) {
+  const rej = [], ok = [];
+  lst.forEach(p => { const m = diaRej(p[0]); if (m) rej.push(((p[0] && p[0].id) || p[1]) + ': ' + m); else ok.push(p[0]); });
+  let novo = 0, sub = 0, mant = 0;
+  for (const x of ok) {
+    const old = diaNota(x.id);
+    if (old) {
+      if (!subst) { mant++; continue; }
+      const {_meta, ...ant} = old;
+      x._meta = Object.assign({}, x._meta || {}, {historico: ((_meta && _meta.historico) || []).concat([{em: new Date().toISOString(), anterior: ant}])});
+      if (_meta && _meta.historico_edicoes) x._meta.historico_edicoes = _meta.historico_edicoes;
+      sub++;
+    } else novo++;
+    await put('dias', x);
+  }
+  S.dias = await getAll('dias');
+  return novo + ' novo(s), ' + sub + ' substituído(s), ' + mant + ' mantido(s), ' + rej.length + ' recusado(s).' + (rej.length ? '\nRecusados:\n- ' + rej.join('\n- ') : '');
+}
+function vNotaDia(k) {
+  const n = diaNota(k), tem = diaSonhos(k).length > 0;
+  const op = '<option value="">Sem estado</option>' + Object.keys(DIAS_ESTADO).map(e => '<option value="' + e + '"' + ((n && n.estado) === e ? ' selected' : '') + (e === 'sem_sonho' && tem ? ' disabled' : '') + '>' + DIAS_ESTADO[e] + (e === 'sem_sonho' && tem ? ' (bloqueado: há sonho neste dia)' : '') + '</option>').join('');
+  return '<div class="card"><h3>Nota do dia</h3>' + (S.diaMsg ? '<p class="m">' + esc(S.diaMsg) + '</p>' : '') +
+    (n && n.estado === 'sem_sonho' && tem ? '<p class="m">Atenção: este dia agora tem sonho, e a nota diz "Sem sonho lembrado". Corrija o estado.</p>' : '') +
+    '<label class="m">Estado</label><select id="dia-estado">' + op + '</select><label class="m">Texto (opcional)</label><textarea id="dia-texto" rows="3">' + esc((n && n.texto) || '') + '</textarea>' +
+    '<button class="btn" data-dn="salvar" data-v="' + k + '">Salvar nota</button>' + (n ? '<button class="btn bad" data-dn="apagar" data-v="' + k + '">' + (S.diaApagar === k ? 'Confirmar: apagar a nota' : 'Apagar nota') + '</button>' : '') + '</div>';
+}
+function vCal() {
+  const {y, m} = S, pm = String(m + 1).padStart(2, '0'), por = {};
+  S.sonhos.forEach(d => { if ((d.data || '').startsWith(y + '-' + pm)) (por[d.data] = por[d.data] || []).push(d); });
+  const prim = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), t = new Date();
+  const hoje = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  let g = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map(x => `<div class="h">${x}</div>`).join('');
+  for (let i = 0; i < prim; i++) g += '<div></div>';
+  const cont = {sonho: 0, sem_sonho: 0, nao_registrei: 0, outro: 0, so_texto: 0, nada: 0, passados: 0};
+  for (let d = 1; d <= n; d++) {
+    const k = `${y}-${pm}-${String(d).padStart(2, '0')}`, a = por[k] || [], nt = diaNota(k);
+    g += `<div class="dia${a.length ? ' tem' : ''}${a.some(lucido) ? ' lu' : ''}${S.dia === k ? ' sel' : ''}" data-a="dia" data-v="${k}">${d}${a.length ? `<b>${a.length}</b>` : ''}${diaPonto(nt)}</div>`;
+    if (k <= hoje) { cont.passados++; if (a.length) cont.sonho++; if (nt) cont[nt.estado || 'so_texto']++; if (!a.length && !nt) cont.nada++; }
+  }
+  const todos = Object.values(por).flat(), doDia = S.dia ? (por[S.dia] || []) : [];
+  return `<div class="row"><button class="btn sec" style="width:auto" data-a="mes" data-v="-1">←</button>
+    <b>${new Date(y, m, 1).toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'})}</b>
+    <button class="btn sec" style="width:auto" data-a="mes" data-v="1">→</button></div>
+  <p class="m">${todos.length} sonho(s) no mês · ${todos.filter(lucido).length} com lucidez.</p>
+  <p class="m">Dos ${cont.passados} dia(s) até hoje: ${cont.sonho} com sonho · ${cont.sem_sonho} sem sonho lembrado · ${cont.nao_registrei} não registrei · ${cont.outro} outro · ${cont.so_texto} só com texto · ${cont.nada} sem informação.</p>
+  <p class="m"><i class="pt sem_sonho" style="position:static;display:inline-block"></i> sem sonho lembrado · <i class="pt nao_registrei" style="position:static;display:inline-block"></i> não registrei · <i class="pt outro" style="position:static;display:inline-block"></i> outro · <i class="pt so_texto" style="position:static;display:inline-block"></i> só texto</p>
+  <div class="cal">${g}</div>
+  ${S.dia ? `<h3 style="margin-top:14px">${dmy(S.dia)}</h3>${doDia.length ? doDia.map(card).join('') : '<p class="m">Nenhum sonho neste dia.</p>'}${vNotaDia(S.dia)}` : ''}`;
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-dn]');
+  if (!t) return;
+  const k = t.dataset.v;
+  try {
+    if (t.dataset.dn === 'salvar') { await diaSalvar(k, document.getElementById('dia-estado').value, document.getElementById('dia-texto').value); }
+    else if (t.dataset.dn === 'apagar') { if (S.diaApagar === k) await diaApagarNota(k); else { S.diaApagar = k; S.diaMsg = ''; } }
+  } catch (er) { S.diaMsg = 'Erro ao gravar a nota: ' + (er && er.message ? er.message : er); }
+  render();
+});
+
+/* ---------- Novo sonho (entrada manual dentro do app) ---------- */
+const SCHEMA_ATUAL = '0.15.7';
+const NS = {d: null, erros: []};
+const NSL = {
+  tri: [['', 'Não informado'], ['true', 'Sim'], ['false', 'Não']],
+  viv: [['', 'Não informado'], ['1', '1 (Muito fraca)'], ['2', '2'], ['3', '3 (Média)'], ['4', '4'], ['5', '5 (Extremamente vívida)']],
+  sono: [['', 'Não informado'], ['plantao_noturno', 'Plantão noturno'], ['bico_noturno', 'Bico noturno'], ['noite_folga', 'Noite de folga'], ['cochilo_diurno_folga', 'Cochilo diurno (folga)'], ['cochilo_diurno_plantao', 'Cochilo diurno (plantão)'], ['outro', 'Outro']],
+  emo: [['', 'Não informado'], ['ameaca_tensao', 'Ameaça ou tensão (medo, perigo)'], ['incongruencia_estranheza', 'Estranheza (bizarro, fora do lugar)'], ['prazer_euforia', 'Prazer ou euforia (alegria, sexo)'], ['frustracao_bloqueio', 'Frustração ou bloqueio (raiva, impotência)'], ['neutro_observador', 'Neutro']],
+  desp: [['', 'Não informado'], ['alivio_tranquilidade', 'Alívio ou tranquilidade'], ['agitacao_ansiedade', 'Agitação ou ansiedade'], ['nostalgia_reflexao', 'Nostalgia ou reflexão'], ['diversao_satisfacao', 'Diversão ou satisfação'], ['confusao_desconforto', 'Confusão ou desconforto'], ['neutro_observador', 'Neutro']],
+  loc: [['desconhecido', 'Desconhecido'], ['conhecido', 'Conhecido'], ['conhecido_alterado', 'Conhecido, mas alterado']],
+  obj: [['cenico_passivo', 'Cenário (só está lá)'], ['ancora_tatica_seguranca', 'Proteção/Segurança'], ['dispositivo_tecnologico_logico', 'Aparelho/Tecnologia'], ['veiculo_deslocamento', 'Meio de transporte'], ['totem_ancora_metaconsciente', 'Lembrete de sonho'], ['ludico_estrategico', 'Objeto de meta']]
+};
+const pad2 = n => String(n).padStart(2, '0');
+function agoraLocal() { const t = new Date(); return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate()) + ' ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()); }
+function nsNovo() {
+  const a = agoraLocal();
+  return {data: a.slice(0, 10), hora_desperta: '', hora_inicio_sono: '', despertares_previos: '', sono_tipo: '', alcool: '', titulo: '', transcricao: '', narrativa: '', registrado_em: a.replace(' ', 'T'),
+    pers: [], locs: [], objs: [], vividez: '', emo_sonho: '', emo_desp: '', tags: [], lucidez: '', pre: '', sens: false, notas: '', fora: ''};
+}
+const nsId = d => d.data && d.hora_desperta ? d.data.replace(/-/g, '') + '-' + d.hora_desperta.replace(':', '') : null;
+const nsOp = (lista, atual) => lista.map(o => '<option value="' + esc(o[0]) + '"' + (String(atual) === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('');
+function vNovo() {
+  if (!NS.d) NS.d = nsNovo();
+  const d = NS.d, F = (k, tp, rot, ajuda, ph) => '<label class="m">' + rot + '</label><input type="' + tp + '" data-nf="' + k + '" value="' + esc(d[k]) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>' + (ajuda ? '<span class="help">' + ajuda + '</span>' : '');
+  const A = (k, rot, rows, ph, ajuda) => '<label class="m">' + rot + '</label><textarea rows="' + rows + '" data-nf="' + k + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>' + esc(d[k]) + '</textarea>' + (ajuda ? '<span class="help">' + ajuda + '</span>' : '');
+  const S_ = (k, rot, lista) => '<label class="m">' + rot + '</label><select data-nf="' + k + '">' + nsOp(lista, d[k]) + '</select>';
+  const pers = d.pers.map((p, i) => '<div class="card"><label class="m">Nome</label><input type="text" data-nf="pers.' + i + '.nome" value="' + esc(p.nome) + '"><label class="m">Papel na cena</label><input type="text" data-nf="pers.' + i + '.papel" value="' + esc(p.papel) + '"><label class="m">Relação na vigília</label><input type="text" data-nf="pers.' + i + '.rel" value="' + esc(p.rel) + '"><button class="btn bad" data-n="del" data-v="pers|' + i + '">Tirar</button></div>').join('');
+  const locs = d.locs.map((p, i) => '<div class="card"><label class="m">Nome do Local</label><input type="text" data-nf="locs.' + i + '.nome" value="' + esc(p.nome) + '"><label class="m">Tipo</label><select data-nf="locs.' + i + '.tipo">' + nsOp(NSL.loc, p.tipo) + '</select><button class="btn bad" data-n="del" data-v="locs|' + i + '">Tirar</button></div>').join('');
+  const objs = d.objs.map((p, i) => '<div class="card"><label class="m">Nome do Objeto</label><input type="text" data-nf="objs.' + i + '.nome" value="' + esc(p.nome) + '"><label class="m">Papel na cena</label><input type="text" data-nf="objs.' + i + '.papel" value="' + esc(p.papel) + '"><label class="m">Categoria</label><select data-nf="objs.' + i + '.cat">' + nsOp(NSL.obj, p.cat) + '</select><button class="btn bad" data-n="del" data-v="objs|' + i + '">Tirar</button></div>').join('');
+  const usadas = Array.from(new Set(S.sonhos.reduce((a, x) => a.concat(Array.isArray(x.tags) ? x.tags : []), []))), todasTags = Array.from(new Set(TAGSLISTA.concat(usadas, d.tags))).sort();
+  return '<button class="btn sec" data-n="cancelar">← Cancelar</button><h2>Novo sonho</h2><p class="m">Use esta ferramenta para registrar sonhos sem depender de uma IA externa. Preencha os campos e clique em Salvar.</p>' +
+    (NS.erros.length ? '<div class="card out">' + NS.erros.map(e => '<p>' + esc(e) + '</p>').join('') + '</div>' : '') +
+    '<div class="card"><h3>1. Dados Principais</h3>' + F('data', 'date', 'Data do Despertar (AAAA-MM-DD)') + '<p class="m">ID do sonho (automático, data + hora de despertar): <b id="ns-id">' + esc(nsId(d) || 'preencha a data e a hora de despertar') + '</b></p>' +
+    F('registrado_em', 'datetime-local', 'Registrado em (Data e Hora)', 'Quando você efetivamente registrou o sonho (se foi horas depois de acordar, coloque a hora do registro).') + F('titulo', 'text', 'Título', '', 'Um título curto') +
+    A('transcricao', 'Texto Bruto (Transcrição Original)', 4, 'Cole aqui o texto exato do áudio...') + A('narrativa', 'Narrativa (Versão Limpa / Lapidada)', 5, 'A história limpa, pronta para análise...') + '</div>' +
+    '<div class="card"><h3>2. Ciclo de Sono</h3>' + F('hora_inicio_sono', 'time', 'Hora de dormir (HH:MM)', 'É a hora em que você deitou e adormeceu pela primeira vez. Se teve vários sonhos no mesmo bloco, repita a hora do primeiro cochilo para todos.') +
+    F('hora_desperta', 'time', 'Hora de despertar (HH:MM, obrigatória)', 'É a hora exata em que você acordou deste sonho específico.') + S_('sono_tipo', 'Tipo de sono', NSL.sono) +
+    F('despertares_previos', 'number', 'Despertares prévios', 'Quantas vezes você acordou <strong>antes</strong> deste sonho. Se foi o primeiro, marque 0.', '0') + S_('alcool', 'Consumiu álcool nas últimas horas?', NSL.tri) + '</div>' +
+    '<div class="card"><h3>3. Personagens</h3><div class="hbox"><strong>Como preencher a Relação na Vigília?</strong><br>Escreva o seu vínculo real com a pessoa hoje (ex: mãe, ex-esposa, colega de trabalho). Se ela já faleceu, escreva a relação real seguida de "(falecido)". Se a pessoa era namorada na época, mas hoje é ex, escreva "ex-namorada". Se não souber quem é, use "desconhecido".</div>' + pers + '<button class="btn sec" data-n="addp">+ Adicionar Personagem</button></div>' +
+    '<div class="card"><h3>4. Locais e Objetos</h3>' + locs + '<button class="btn sec" data-n="addl">+ Adicionar Local</button><div style="margin-top:12px">' + objs + '</div><div class="hbox"><strong>Categorias de Objetos:</strong> Cenário (só está lá), Proteção (arma, carteira), Aparelho (celular, PC), Transporte (carro, moto), Lembrete (objeto que te faz lembrar do sonho), Meta (objeto que você procurava).</div><button class="btn sec" data-n="addo">+ Adicionar Objeto</button></div>' +
+    '<div class="card"><h3>5. Emoções, Vividez e Tags</h3>' + S_('vividez', 'Vividez (1 a 5)', NSL.viv) + S_('emo_sonho', 'Sentimento no sonho', NSL.emo) + S_('emo_desp', 'Sentimento ao acordar', NSL.desp) +
+    '<label class="m" style="margin-top:12px">Tags</label><div class="chips">' + todasTags.map(k => '<button class="' + (d.tags.includes(k) ? 'on' : '') + '" data-n="tag" data-v="' + esc(k) + '">' + esc(k.replace(/_/g, ' ')) + '</button>').join('') + '</div>' +
+    '<span class="help">Use as tags padrão do sistema (relacionamento, familia, trabalho, casa, etc). Uma tag nova pode ser criada abaixo e fica a conferir.</span><input type="text" id="ns-novatag" placeholder="Nova tag"><button class="btn sec" data-n="tagnova">Adicionar tag</button>' +
+    (d.tags.length < 2 || d.tags.length > 4 ? '<span class="help">O CORE prevê de 2 a 4 tags por sonho (agora: ' + d.tags.length + ').</span>' : '') + '</div>' +
+    '<div class="card"><h3>6. Lucidez e Privacidade</h3><label class="m">Houve lucidez?</label><select data-nf="lucidez">' + nsOp([['', 'Não informado'], ['true', 'Sim (Sonho Lúcido)'], ['false', 'Não']], d.lucidez) + '</select>' +
+    (d.lucidez === 'true' ? '' : '<label class="m">Pré-lucidez? (estranhou algo)</label><select data-nf="pre">' + nsOp(NSL.tri, d.pre) + '</select>') +
+    '<label class="m" style="display:flex;align-items:center;gap:8px;margin-top:15px"><input type="checkbox" data-nf="sens"' + (d.sens ? ' checked' : '') + ' style="width:auto;margin:0"> Sonho sensível (será omitido do backup de análise)</label></div>' +
+    '<div class="card"><h3>7. Notas e Observações</h3>' + A('notas', 'Notas do Sonhador (O que você sentiu/pensou)', 2, 'Ex: Fiquei admirado com a continuidade do sonho...', 'Use este campo para observações pessoais, sentimentos ou insights sobre este sonho.') +
+    A('fora', 'Notas Fora da Narrativa (Contexto e Vigília)', 2, 'Ex: Acordei às 4h30, mas só registrei às 7h. Havia bebido 10 latas de cerveja...', 'Use este campo para o que não faz parte da história do sonho em si (horários de registro tardio, consumo de substâncias, barulhos externos que te acordaram, etc).') + '</div>' +
+    '<button class="btn" data-n="salvar">Salvar sonho</button>';
+}
+function nsMonta() {
+  const d = NS.d, v = s => (String(s == null ? '' : s).trim() || null), num = s => (s === '' || s == null ? null : Number(s)), tri = s => s === '' || s == null ? null : s === 'true';
+  const id = nsId(d), erros = [];
+  if (!d.data) erros.push('Informe a data do despertar.');
+  if (!d.hora_desperta) erros.push('Informe a hora de despertar: o ID do sonho é a data mais essa hora.');
+  if (!String(d.narrativa || '').trim()) erros.push('Escreva a narrativa do sonho.');
+  if (id && S.sonhos.some(x => x.id === id)) erros.push('Já existe um sonho com o ID ' + id + ' (mesma data e hora de despertar). Ajuste a hora.');
+  if (erros.length) return {erros};
+  const x = {
+    schema_version: SCHEMA_ATUAL, id, data: d.data,
+    tempo: {hora_inicio_sono: v(d.hora_inicio_sono), hora_desperta: d.hora_desperta, despertares_previos: num(d.despertares_previos), despertares_minimo: num(d.despertares_previos) === null ? null : false},
+    registrado_em: d.registrado_em ? d.registrado_em.replace('T', ' ') : agoraLocal(), titulo: v(d.titulo) || 'Sem título', transcricao_original: String(d.transcricao || '').trim(), narrativa: String(d.narrativa).trim(),
+    entidades: {
+      personagens: d.pers.filter(p => v(p.nome)).map(p => ({nome: v(p.nome), papel_na_cena: v(p.papel) || '', relacao_vigilia: v(p.rel) || ''})),
+      locais: d.locs.filter(p => v(p.nome)).map(p => ({nome: v(p.nome), tipo: p.tipo || 'desconhecido'})),
+      objetos: d.objs.filter(p => v(p.nome)).map(p => ({nome: v(p.nome), papel: v(p.papel) || '', categoria: p.cat || 'cenico_passivo'}))
+    },
+    vividez: num(d.vividez), emocoes: {no_sonho: {relato: 'Preenchido manualmente', polo: v(d.emo_sonho)}, ao_despertar: {relato: 'Preenchido manualmente', polo: v(d.emo_desp)}},
+    contexto_vigilia: {residuo_diurno: {presente: null, detalhes: null}, residuo_tardio: {presente: null, detalhes: null}, estimulo_externo: {presente: null, incorporado: null, detalhes: null}, notas_livres: null},
+    sono: {tipo: v(d.sono_tipo), alcool: tri(d.alcool), tecnicas: ['wbtb', 'mild']}, tags: d.tags.slice(),
+    lucidez: {ocorreu: tri(d.lucidez), pre_lucidez: d.lucidez === 'true' ? null : tri(d.pre), notas: null, gatilhos_perdidos: []},
+    notas_sonhador: v(d.notas), notas_fora_narrativa: v(d.fora), _meta: {origem: 'manual'}
+  };
+  if (d.sens) x._meta.sensivel = true;
+  return {x};
+}
+async function nsSalvar() {
+  const r = nsMonta();
+  if (r.erros) { NS.erros = r.erros; render(); window.scrollTo(0, 0); return; }
+  await put('sonhos', r.x);
+  await carregar();
+  NS.d = null; NS.erros = [];
+  S.sel = r.x.id; S.ant = 'lista'; S.v = 'det'; render(); window.scrollTo(0, 0);
+}
+document.addEventListener('input', e => {
+  const t = e.target, p = t.dataset && t.dataset.nf;
+  if (!p || !NS.d) return;
+  const v = t.type === 'checkbox' ? t.checked : t.value;
+  edSp(NS.d, p, v);
+  if (p === 'data' || p === 'hora_desperta') { const el = document.getElementById('ns-id'); if (el) el.textContent = nsId(NS.d) || 'preencha a data e a hora de despertar'; }
+  if (p === 'lucidez') render();
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.nf === 'lucidez' && NS.d) { NS.d.lucidez = t.value; render(); } });
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-n]');
+  if (!t) return;
+  const a = t.dataset.n, v = t.dataset.v;
+  try {
+    if (a === 'abrir') { NS.d = nsNovo(); NS.erros = []; S.v = 'novo'; window.scrollTo(0, 0); }
+    else if (!NS.d) return;
+    else if (a === 'cancelar') { NS.d = null; NS.erros = []; S.v = 'lista'; }
+    else if (a === 'addp') NS.d.pers.push({nome: '', papel: '', rel: ''});
+    else if (a === 'addl') NS.d.locs.push({nome: '', tipo: 'desconhecido'});
+    else if (a === 'addo') NS.d.objs.push({nome: '', papel: '', cat: 'cenico_passivo'});
+    else if (a === 'del') { const q = v.split('|'); NS.d[q[0]].splice(Number(q[1]), 1); }
+    else if (a === 'tag') { const i = NS.d.tags.indexOf(v); if (i >= 0) NS.d.tags.splice(i, 1); else NS.d.tags.push(v); }
+    else if (a === 'tagnova') { const s = norm(document.getElementById('ns-novatag').value).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); if (s && !NS.d.tags.includes(s)) NS.d.tags.push(s); }
+    else if (a === 'salvar') { await nsSalvar(); return; }
+  } catch (er) { NS.erros = ['Erro: ' + (er && er.message ? er.message : er)]; }
+  render();
+});
+
+/* ---------- Sensível e backups ---------- */
+Object.assign(S, {rev: new Set(), pend: null});
+const sens = d => !!(d._meta && d._meta.sensivel);
+const card = d => (sens(d) && !S.rev.has(d.id))
+  ? '<div class="card sens"><div class="blur">' + card0(d) + '</div><button class="btn sec" data-s="mostrar" data-v="' + esc(d.id) + '">Sonho sensível · Mostrar</button></div>'
+  : card0(d);
+function fazBackup(analise) {
+  const em = new Date().toISOString(), dia = em.slice(0, 10);
+  if (!analise) {
+    baixar('sasp-backup-pessoal-' + dia + '.json', {formato: 'sasp-v15-backup', tipo: 'pessoal', exportado_em: em, sonhos: S.sonhos, aliases: S.cfg, eventos: S.ev, dias: S.dias});
+    try { localStorage.setItem('sasp_bk', em); } catch (er) {}
+    return 'Backup pessoal baixado (' + S.sonhos.length + ' sonhos, ' + S.ev.length + ' evento(s) e ' + S.dias.length + ' nota(s) do dia, tudo incluído). Guarde só com você e mova para a pasta Backups.';
+  }
+  const ok = S.sonhos.filter(d => !sens(d)), np = new Set(), nl = new Set();
+  ok.forEach(d => { ((d.entidades && d.entidades.personagens) || []).forEach(p => np.add(norm(p.nome || ''))); ((d.entidades && d.entidades.locais) || []).forEach(p => nl.add(norm(p.nome || ''))); });
+  const c = S.cfg, mapa = {}, mapaL = {}, desc = {};
+  Object.keys(c.mapa).forEach(k => { if (np.has(k)) mapa[k] = c.mapa[k]; });
+  Object.keys(c.mapaL).forEach(k => { if (nl.has(k)) mapaL[k] = c.mapaL[k]; });
+  const ign = c.ignorar.filter(x => x.split('|').every(k => np.has(k))), ignL = c.ignorarL.filter(x => x.split('|').every(k => nl.has(k)));
+  Object.keys(c.desc).forEach(k => { if (np.has(k) || Object.keys(mapa).some(m => norm(mapa[m]) === k)) desc[k] = c.desc[k]; });
+  const sIds = new Set(S.sonhos.filter(sens).map(d => d.id)), exc = new Set(S.ev.filter(e => e.sonho && sIds.has(e.sonho)).map(e => e.id));
+  const eventos = S.ev.filter(e => !exc.has(e.id)).map(e => e.depois_de && exc.has(e.depois_de) ? Object.assign({}, e, {depois_de: null}) : e);
+  baixar('sasp-backup-analise-' + dia + '.json', {formato: 'sasp-v15-backup', tipo: 'analise', exportado_em: em, sonhos: ok, aliases: {id: 'aliases', mapa, ignorar: ign, mapaL, ignorarL: ignL, desc}, eventos, dias: S.dias});
+  return 'Backup para análise baixado: ' + ok.length + ' sonho(s). ' + (S.sonhos.length - ok.length) + ' sensível(is), os eventos ligados a eles (' + exc.size + ') e os nomes que só existem neles ficaram de fora. As notas do dia (estado e texto) foram junto: leia antes de enviar.';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-s]');
+  if (!t) return;
+  S.rev.add(t.dataset.v);
+  render();
+});
+
+/* ---------- Início ---------- */
+(async () => {
+  try { DB = await abrir(); await carregar(); render(); }
+  catch (er) { $('#app').innerHTML = '<div class="card">Não foi possível abrir o banco do navegador: ' + esc(er && er.message) + '</div>'; }
+})();
+</script>
+</body>
+</html>
