@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SASP - Seu laboratório de análise de sonhos</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --card: #131c2e;
+  --line: #26344d;
+  --txt: #dbe4f0;
+  --mut: #8a99b0;
+  --pri: #2dd4bf;
+  --gold: #f5c542;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: 40px;
+}
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(180deg, #0e1626 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+}
+h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  color: var(--pri);
+  letter-spacing: -0.05em;
+}
+h1 span { color: var(--txt); }
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--mut);
+  margin-top: 10px;
+}
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 1.4rem;
+  color: var(--pri);
+  margin-top: 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+p { margin: 0 0 16px; }
+ul { padding-left: 20px; margin-bottom: 20px; }
+li { margin-bottom: 8px; }
+.highlight {
+  color: var(--gold);
+  font-weight: bold;
+}
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+.btn {
+  display: inline-block;
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.btn-pri {
+  background: #0f766e;
+  color: #fff;
+  border: 1px solid #0f766e;
+}
+.btn-pri:hover {
+  background: #115e59;
+}
+.btn-sec {
+  background: transparent;
+  color: var(--txt);
+  border: 1px solid var(--line);
+}
+.btn-sec:hover {
+  border-color: var(--pri);
+  color: var(--pri);
+}
+footer {
+  text-align: center;
+  margin-top: 60px;
+  color: var(--mut);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.warning {
+  background: rgba(245, 197, 66, 0.1);
+  border-left: 4px solid var(--gold);
+  padding: 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SASP<span>.research</span></h1>
+  <div class="subtitle">Sonhos & Análise: O seu laboratório pessoal para entender a mente durante o sono.</div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Bem-vindo ao SASP</h2>
+    <p>O <strong>SASP</strong> é uma ferramenta de código aberto (open-source) criada para registrar, mapear e analisar sonhos.</p>
+    <p>Ele foi desenhado para lidar com rotinas de sono complexas, mas a sua análise fenomenológica serve para qualquer pessoa que queira ir além do simples diário de sonhos. O sistema é <strong>offline</strong>, <strong>gratuito</strong> e focado na <strong>privacidade total</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2>A Origem do SASP</h2>
+    <p>O SASP nasceu da necessidade de ter uma ferramenta focada na <strong>análise fenomenológica e científica</strong> dos sonhos. Os aplicativos e diários disponíveis no mercado oferecem poucas opções para cruzar dados ou visualizar padrões, além de focarem quase exclusivamente na interpretação psicológica e subjetiva.</p>
+    <p>O SASP foi criado para preencher essa lacuna: um sistema que respeita a privacidade, foca na análise de dados e ajuda a entender o próprio sono.</p>
+  </div>
+
+  <div class="card">
+    <h2>Como funciona a privacidade?</h2>
+    <div class="warning">
+      <strong>Atenção:</strong> O SASP não é um site na nuvem. Ele roda inteiramente no seu navegador. Seus sonhos ficam salvos no seu próprio aparelho (IndexedDB) e não são enviados para nenhum servidor. <strong>Você é responsável por fazer seus próprios backups.</strong>
+    </div>
+    <p>Para usar o sistema, você só precisa dos arquivos HTML e de um navegador (Chrome, Safari, Edge ou Opera).</p>
+  </div>
+
+  <div class="card">
+    <h2>Principais Funcionalidades</h2>
+    <ul>
+      <li><strong>Registro de Sonhos:</strong> Insira os sonhos manualmente pelo app ou use a Inteligência Artificial com o nosso CORE. Métricas de vividez, emoções, entidades e tags.</li>
+      <li><strong>Lucidez e Pré-Lucidez:</strong> Análise detalhada dos estados de consciência e gatilhos de realidade.</li>
+      <li><strong>Fenômenos de Transição:</strong> Registro específico de paralisia do sono, falsos despertares e semi-consciência.</li>
+      <li><strong>Mapa Interativo:</strong> Grafo de conexões entre pessoas, lugares, objetos e temas, com filtros e bolhas arrastáveis.</li>
+      <li><strong>Aba Pesquisa:</strong> Ferramenta para cruzar dados, gerar gráficos e exportar resultados (CSV/JSON).</li>
+      <li><strong>Calendário:</strong> Acompanhe os dias com ou sem registro, documentando falhas de memória ou noites em branco.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Downloads</h2>
+    <p>Baixe os arquivos abaixo para começar a sua própria pesquisa:</p>
+    <div class="buttons">
+      <!-- IMPORTANTE: Substitua os links '#' pelo link real dos arquivos no seu GitHub -->
+      <a href="./visualizador.html" class="btn btn-pri" download>1. Baixar o Visualizador (HTML)</a>
+      <a href="./backup-exemplo.json" class="btn btn-sec" download>2. Baixar Backup de Exemplo (JSON)</a>
+      <a href="./SASP-CORE-comunitario.md" class="btn btn-sec" download>3. Baixar o CORE (Prompt para IA)</a>
+      <a href="./perfil-basal-modelo.md" class="btn btn-sec" download>4. Baixar Perfil Basal (Opcional)</a>
+      <a href="./SASP-CORE-ARTE-1-0.md" class="btn btn-sec" download>5. Baixar o CORE de Arte (Gerador de Imagens)</a>
+      <a href="./como-usar.html" class="btn btn-pri" style="background: var(--gold); border-color: var(--gold); color: #000; margin-top: 10px;">Ler o Guia Completo de Uso</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Como usar em 3 passos</h2>
+    <ol>
+      <li>Baixe o arquivo <strong>visualizador.html</strong> e abra-o no seu navegador.</li>
+      <li>Vá até a aba <strong>Dados</strong> e importe o <strong>backup-exemplo.json</strong> para ver como o sistema funciona.</li>
+      <li>Use o <strong>CORE</strong> junto com uma IA ou o botão <strong>"+ Novo Sonho"</strong> para adicionar os seus próprios registros.</li>
+    </ol>
+  </div>
+</main>
+
+<footer>
+  <p>SASP - Sonhos & Análise</p>
+  <p>Distribuído sob a Licença MIT | Contato: sonhador-SASP@proton.me</p>
+</footer>
+
+</body>
+</html>
