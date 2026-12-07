@@ -21,4 +21,4 @@ Desenvolvido por um sonhador independente, o sistema foi criado para ser **offli
 O SASP não coleta telemetria e não envia dados para a nuvem. A responsabilidade pela anonimização de nomes e situações sensíveis (se você for compartilhar seus dados) é do usuário.
 
 ## Licença
-Este projeto é distribuído sob a licença Creative Commons (CC BY-NC-SA 4.0) para fins de pesquisa e uso pessoal.
+Este projeto é distribuído sob a licença MIT. Isso significa que você pode usar, copiar, modificar e distribuir o código livremente, desde que mantenha os créditos originais e não responsabilize os autores por eventuais problemas.
